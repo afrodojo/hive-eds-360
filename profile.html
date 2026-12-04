@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile &amp; Security Settings | HIVE-360 • Bowie State University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bsu: {
+                            gold: '#FFD100',
+                            goldhover: '#E5BC00',
+                            black: '#070707',
+                            card: '#0f1013',
+                            cardborder: '#272930',
+                            textdim: '#9ca3af'
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-bsu-gold { box-shadow: 0 0 25px rgba(255, 209, 0, 0.16); }
+    </style>
+</head>
+<body class="bg-bsu-black text-slate-200 font-sans min-h-screen flex flex-col selection:bg-bsu-gold selection:text-black">
+
+    <!-- Top Navigation -->
+    <header class="border-b border-bsu-cardborder bg-bsu-black/95 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center space-x-3 text-white hover:text-bsu-gold transition-colors">
+                <div class="w-9 h-9 rounded border border-bsu-gold/60 bg-bsu-gold/10 flex items-center justify-center text-bsu-gold font-mono font-bold text-lg">⬡</div>
+                <div>
+                    <div class="text-sm font-bold tracking-wider">HIVE-360 ACCOUNT CENTER</div>
+                    <div class="text-[11px] font-mono text-bsu-textdim">Profile, Role &amp; Password Management</div>
+                </div>
+            </a>
+            <nav class="flex items-center gap-5 text-xs font-mono">
+                <a href="index.html" class="text-slate-300 hover:text-bsu-gold transition-colors">Enclave Flow</a>
+                <a href="research.html" class="text-slate-300 hover:text-bsu-gold transition-colors">Research Hub</a>
+                <a href="about.html" class="text-slate-300 hover:text-bsu-gold transition-colors">About</a>
+                <div id="headerAuthWidget"></div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+        <!-- Gate Banner for Unauthenticated / Guest Users -->
+        <section id="noAccountGate" class="hidden rounded-2xl border border-bsu-gold/40 bg-bsu-card p-8 text-center space-y-4 max-w-2xl mx-auto glow-bsu-gold">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-bsu-gold/10 border border-bsu-gold/40 flex items-center justify-center text-bsu-gold text-2xl">
+                <i class="ph ph-user-circle-plus"></i>
+            </div>
+            <h1 class="text-2xl font-extrabold text-white">Create an Account to Manage Your Profile</h1>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                You are currently browsing without a registered account. Create a free account or sign in to edit your research profile, customize your role, and manage your PBKDF2-SHA256 password.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2 text-xs font-mono">
+                <a href="auth.html?tab=register" class="px-5 py-2.5 rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-extrabold transition">Create Account &rarr;</a>
+                <a href="auth.html?tab=signin" class="px-5 py-2.5 rounded-lg border border-bsu-cardborder hover:border-bsu-gold text-white font-bold transition">Sign In</a>
+            </div>
+        </section>
+
+        <!-- Main Authenticated Profile Dashboard -->
+        <div id="profileDashboard" class="hidden space-y-8">
+
+            <!-- Profile Header Summary Card -->
+            <section class="rounded-2xl border border-bsu-gold/40 bg-gradient-to-r from-bsu-card via-[#14161d] to-bsu-card p-6 sm:p-8 glow-bsu-gold flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-center gap-5">
+                    <div id="avatarCircle" class="w-20 h-20 rounded-2xl border-2 flex items-center justify-center font-mono font-extrabold text-2xl shrink-0">
+                        AM
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 id="summaryName" class="text-2xl font-extrabold text-white"></h1>
+                            <span id="summaryRoleBadge" class="px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-bold"></span>
+                        </div>
+                        <div id="summarySubtitle" class="text-xs font-mono text-bsu-gold"></div>
+                        <div id="summaryMeta" class="text-[11px] font-mono text-slate-400"></div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs font-mono">
+                    <a href="index.html" class="px-3.5 py-2 rounded-lg bg-bsu-gold text-black font-bold hover:bg-bsu-goldhover transition">Enclave Flow &rarr;</a>
+                    <button type="button" onclick="exportProfileJson()" class="px-3.5 py-2 rounded-lg border border-bsu-cardborder bg-black text-slate-200 hover:border-bsu-gold transition">
+                        <i class="ph ph-download-simple"></i> Export JSON
+                    </button>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- LEFT 7 COLS: EDIT PROFILE FORM -->
+                <section class="lg:col-span-7 rounded-2xl border border-bsu-cardborder bg-bsu-card p-6 space-y-5">
+                    <div class="border-b border-bsu-cardborder pb-3 flex items-center justify-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="ph ph-user-gear text-bsu-gold"></i> Edit Profile &amp; Research Identity
+                            </h2>
+                            <p class="text-xs font-mono text-bsu-textdim">Updates apply immediately across your enclave header and visibility tier</p>
+                        </div>
+                    </div>
+
+                    <div id="profileFeedback" class="hidden p-3 rounded-lg text-xs font-mono"></div>
+
+                    <form id="editProfileForm" onsubmit="handleProfileSave(event)" class="space-y-4 text-xs font-mono">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="profName" class="block text-slate-400 mb-1">Full Name *</label>
+                                <input type="text" id="profName" required class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            </div>
+                            <div>
+                                <label for="profEmail" class="block text-slate-400 mb-1">Account Email (Identifier)</label>
+                                <input type="email" id="profEmail" disabled class="w-full bg-black/50 border border-bsu-cardborder rounded-lg p-2.5 text-slate-500 cursor-not-allowed">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="profRole" class="block text-slate-400 mb-1">Enclave Access Role</label>
+                                <select id="profRole" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                                    <option value="PUBLIC">Public / Community</option>
+                                    <option value="ACADEMIC_PEER">Academic / Peer Reviewer</option>
+                                    <option value="RESEARCHER">Researcher / SBIR Partner</option>
+                                    <option value="ADMIN">Enclave Admin (@eds-360 / @bowiestate)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="profOrg" class="block text-slate-400 mb-1">Institution / Organization</label>
+                                <input type="text" id="profOrg" placeholder="e.g., Bowie State University" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="profTitle" class="block text-slate-400 mb-1">Academic / Professional Title</label>
+                                <input type="text" id="profTitle" placeholder="e.g., Doctoral Student, Professor, SBIR Co-PI" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            </div>
+                            <div>
+                                <label for="profAccent" class="block text-slate-400 mb-1">Avatar Badge Accent</label>
+                                <select id="profAccent" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                                    <option value="gold">BSU Gold</option>
+                                    <option value="emerald">Emerald</option>
+                                    <option value="cyan">Cyan RDMA</option>
+                                    <option value="indigo">Indigo</option>
+                                    <option value="rose">Crimson</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="profInterests" class="block text-slate-400 mb-1">Research Interests / Keywords</label>
+                            <input type="text" id="profInterests" placeholder="e.g., Formal Verification, Z3 SMT, eBPF Security, Differential Privacy" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                        </div>
+
+                        <div>
+                            <label for="profBio" class="block text-slate-400 mb-1">Short Bio</label>
+                            <textarea id="profBio" rows="3" placeholder="Tell peers and collaborators about your research focus..." class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="profOrcid" class="block text-slate-400 mb-1">ORCID iD (Optional)</label>
+                                <input type="text" id="profOrcid" placeholder="0000-0002-1825-0097" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            </div>
+                            <div>
+                                <label for="profWebsite" class="block text-slate-400 mb-1">GitHub / Lab URL (Optional)</label>
+                                <input type="url" id="profWebsite" placeholder="https://github.com/username" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-extrabold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(255,209,0,0.2)]">
+                            Save Profile Changes
+                        </button>
+                    </form>
+                </section>
+
+                <!-- RIGHT 5 COLS: PASSWORD, RECOVERY KEY & DANGER ZONE -->
+                <div class="lg:col-span-5 space-y-6">
+
+                    <!-- Change Password Card -->
+                    <section class="rounded-2xl border border-bsu-cardborder bg-bsu-card p-6 space-y-4">
+                        <div class="border-b border-bsu-cardborder pb-3">
+                            <h2 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="ph ph-lock-key text-bsu-gold"></i> Change Password
+                            </h2>
+                            <p id="passwordLastUpdated" class="text-[11px] font-mono text-bsu-textdim mt-0.5"></p>
+                        </div>
+
+                        <div id="passwordFeedback" class="hidden p-3 rounded-lg text-xs font-mono"></div>
+
+                        <form id="changePasswordForm" onsubmit="handlePasswordChange(event)" class="space-y-3.5 text-xs font-mono">
+                            <div>
+                                <label for="currPassword" class="block text-slate-400 mb-1">Current Password *</label>
+                                <input type="password" id="currPassword" required autocomplete="current-password" placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            </div>
+                            <div>
+                                <label for="newPassword" class="block text-slate-400 mb-1">New Password (min 8 chars) *</label>
+                                <input type="password" id="newPassword" required minlength="8" autocomplete="new-password" oninput="updatePassStrength()" placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            </div>
+                            <div>
+                                <label for="confirmNewPassword" class="block text-slate-400 mb-1">Confirm New Password *</label>
+                                <input type="password" id="confirmNewPassword" required minlength="8" autocomplete="new-password" placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[10px]">
+                                    <span class="text-slate-500">New Password Strength</span>
+                                    <span id="passStrengthLabel" class="text-slate-500 font-bold">Enter password</span>
+                                </div>
+                                <div class="h-1.5 w-full rounded-full bg-slate-900 overflow-hidden">
+                                    <div id="passStrengthBar" class="h-full w-0 bg-slate-700 transition-all duration-200"></div>
+                                </div>
+                            </div>
+                            <button type="submit" id="btnChangePass" class="w-full py-2.5 rounded-lg border border-bsu-gold bg-bsu-gold/10 hover:bg-bsu-gold text-bsu-gold hover:text-black font-bold uppercase tracking-wider transition">
+                                Update Password
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Rotate Recovery Key Card -->
+                    <section class="rounded-2xl border border-bsu-cardborder bg-bsu-card p-6 space-y-4">
+                        <div class="border-b border-bsu-cardborder pb-3">
+                            <h2 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="ph ph-key text-emerald-400"></i> Rotate Recovery Key
+                            </h2>
+                            <p class="text-[11px] font-mono text-bsu-textdim mt-0.5">Generate a fresh 12-character key if you misplaced your original one</p>
+                        </div>
+
+                        <div id="rotateFeedback" class="hidden p-3 rounded-lg text-xs font-mono"></div>
+
+                        <form onsubmit="handleRotateKey(event)" class="space-y-3 text-xs font-mono">
+                            <div>
+                                <label for="rotateConfirmPass" class="block text-slate-400 mb-1">Confirm Current Password</label>
+                                <input type="password" id="rotateConfirmPass" required placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-400">
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-lg border border-emerald-500/50 bg-emerald-950/40 hover:bg-emerald-500 text-emerald-300 hover:text-black font-bold transition">
+                                Generate New Recovery Key
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Delete Account Danger Zone -->
+                    <section class="rounded-2xl border border-red-900/60 bg-red-950/15 p-6 space-y-4">
+                        <div class="border-b border-red-900/40 pb-3">
+                            <h2 class="text-sm font-bold text-red-400 flex items-center gap-2 font-mono uppercase">
+                                <i class="ph ph-warning-circle"></i> Delete Local Account
+                            </h2>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Permanently erases your profile and PBKDF2 credentials from this browser.</p>
+                        </div>
+
+                        <div id="deleteFeedback" class="hidden p-3 rounded-lg text-xs font-mono"></div>
+
+                        <form onsubmit="handleDeleteAccount(event)" class="space-y-3 text-xs font-mono">
+                            <input type="password" id="deleteConfirmPass" required placeholder="Enter password to confirm deletion" class="w-full bg-black border border-red-900/60 rounded-lg p-2.5 text-white focus:outline-none focus:border-red-500">
+                            <button type="submit" class="w-full py-2.5 rounded-lg border border-red-600/60 bg-red-950/60 hover:bg-red-600 text-red-200 hover:text-white font-bold transition">
+                                Permanently Delete Account
+                            </button>
+                        </form>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-bsu-cardborder bg-bsu-black py-6 text-center text-xs text-bsu-textdim font-mono">
+        <p>&copy; 2026 Asaad Morman &bull; Doctoral Student &bull; Bowie State University</p>
+        <p class="mt-1">hive.eds-360.com &bull; Sovereign AI Enclave &bull; Account &amp; Profile Settings</p>
+    </footer>
+
+    <script src="assets/js/enclave-session.js"></script>
+    <script>
+        let currentAccount = null;
+
+        function setBox(id, type, text) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            if (type === 'error') el.className = 'p-3 rounded-lg text-xs font-mono bg-red-950/75 border border-red-500 text-red-200 block';
+            else if (type === 'info') el.className = 'p-3 rounded-lg text-xs font-mono bg-amber-950/75 border border-amber-500 text-amber-200 block';
+            else el.className = 'p-3 rounded-lg text-xs font-mono bg-emerald-950/75 border border-emerald-500 text-emerald-200 block';
+            el.textContent = text;
+        }
+
+        function formatDate(iso) {
+            if (!iso) return 'N/A';
+            try { return new Date(iso).toLocaleString(); } catch { return iso; }
+        }
+
+        function renderProfileView() {
+            HiveSession.renderHeaderAuthWidget('headerAuthWidget');
+            const { authenticated, isRegisteredAccount, account, profile } = HiveSession.getActiveProfile();
+
+            if (!authenticated || !isRegisteredAccount || !account) {
+                document.getElementById('noAccountGate').classList.remove('hidden');
+                document.getElementById('profileDashboard').classList.add('hidden');
+                return;
+            }
+
+            currentAccount = account;
+            document.getElementById('noAccountGate').classList.add('hidden');
+            document.getElementById('profileDashboard').classList.remove('hidden');
+
+            const accent = HiveSession.AVATAR_ACCENTS[account.accent] || HiveSession.AVATAR_ACCENTS.gold;
+            const avatar = document.getElementById('avatarCircle');
+            avatar.className = `w-20 h-20 rounded-2xl border-2 flex items-center justify-center font-mono font-extrabold text-2xl shrink-0 ${accent.bg} ${accent.border} ${accent.text}`;
+            avatar.textContent = HiveSession.getInitials(account.name);
+
+            document.getElementById('summaryName').textContent = account.name;
+            const badge = document.getElementById('summaryRoleBadge');
+            badge.className = `px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-bold ${profile.badgeClasses}`;
+            badge.textContent = profile.label;
+
+            const subParts = [account.title, account.affiliation].filter(Boolean);
+            document.getElementById('summarySubtitle').textContent = subParts.length ? subParts.join(' • ') : account.email;
+            document.getElementById('summaryMeta').textContent =
+                `ID: ${account.id} • Policy: ${profile.redactionLevel} • Created: ${formatDate(account.createdAt)}`;
+            document.getElementById('passwordLastUpdated').textContent =
+                `Last rotated: ${formatDate(account.passwordUpdatedAt)} (PBKDF2-HMAC-SHA256)`;
+
+            // Populate form fields
+            document.getElementById('profName').value = account.name || '';
+            document.getElementById('profEmail').value = account.email || '';
+            document.getElementById('profRole').value = account.role || 'ACADEMIC_PEER';
+            document.getElementById('profOrg').value = account.affiliation || '';
+            document.getElementById('profTitle').value = account.title || '';
+            document.getElementById('profAccent').value = account.accent || 'gold';
+            document.getElementById('profInterests').value = account.interests || '';
+            document.getElementById('profBio').value = account.bio || '';
+            document.getElementById('profOrcid').value = account.orcid || '';
+            document.getElementById('profWebsite').value = account.website || '';
+        }
+
+        function handleProfileSave(event) {
+            event.preventDefault();
+            if (!currentAccount) return;
+            try {
+                HiveSession.updateProfile(currentAccount.email, {
+                    name: document.getElementById('profName').value,
+                    role: document.getElementById('profRole').value,
+                    affiliation: document.getElementById('profOrg').value,
+                    title: document.getElementById('profTitle').value,
+                    accent: document.getElementById('profAccent').value,
+                    interests: document.getElementById('profInterests').value,
+                    bio: document.getElementById('profBio').value,
+                    orcid: document.getElementById('profOrcid').value,
+                    website: document.getElementById('profWebsite').value
+                });
+                renderProfileView();
+                setBox('profileFeedback', 'success', 'Profile saved! Your updated name, role, and visibility tier are active across the enclave.');
+            } catch (err) {
+                setBox('profileFeedback', 'error', err.message);
+            }
+        }
+
+        function updatePassStrength() {
+            const val = document.getElementById('newPassword').value;
+            const res = HiveSession.evaluatePasswordStrength(val);
+            const bar = document.getElementById('passStrengthBar');
+            const lbl = document.getElementById('passStrengthLabel');
+            bar.style.width = res.pct + '%';
+            bar.className = `h-full transition-all duration-200 ${res.barColor}`;
+            lbl.textContent = res.label;
+            lbl.className = `font-bold ${res.color}`;
+        }
+
+        async function handlePasswordChange(event) {
+            event.preventDefault();
+            if (!currentAccount) return;
+            const curr = document.getElementById('currPassword').value;
+            const next = document.getElementById('newPassword').value;
+            const conf = document.getElementById('confirmNewPassword').value;
+
+            if (next !== conf) {
+                setBox('passwordFeedback', 'error', 'New password and confirmation do not match.');
+                return;
+            }
+            const btn = document.getElementById('btnChangePass');
+            btn.disabled = true;
+            setBox('passwordFeedback', 'info', 'Rotating salted PBKDF2-SHA256 hash...');
+            try {
+                await HiveSession.changePassword(currentAccount.email, curr, next);
+                document.getElementById('changePasswordForm').reset();
+                updatePassStrength();
+                renderProfileView();
+                setBox('passwordFeedback', 'success', 'Password updated successfully with a fresh 16-byte random salt.');
+            } catch (err) {
+                setBox('passwordFeedback', 'error', err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function handleRotateKey(event) {
+            event.preventDefault();
+            if (!currentAccount) return;
+            const pass = document.getElementById('rotateConfirmPass').value;
+            setBox('rotateFeedback', 'info', 'Verifying password and generating new Recovery Key...');
+            try {
+                const newKey = await HiveSession.rotateRecoveryKey(currentAccount.email, pass);
+                document.getElementById('rotateConfirmPass').value = '';
+                setBox('rotateFeedback', 'success', `New Recovery Key (save now, shown once): ${newKey}`);
+            } catch (err) {
+                setBox('rotateFeedback', 'error', err.message);
+            }
+        }
+
+        async function handleDeleteAccount(event) {
+            event.preventDefault();
+            if (!currentAccount) return;
+            const pass = document.getElementById('deleteConfirmPass').value;
+            try {
+                await HiveSession.deleteAccount(currentAccount.email, pass);
+                window.location.href = 'auth.html';
+            } catch (err) {
+                setBox('deleteFeedback', 'error', err.message);
+            }
+        }
+
+        function exportProfileJson() {
+            if (!currentAccount) return;
+            const blob = new Blob([JSON.stringify(currentAccount, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hive-enclave-profile-${currentAccount.id.toLowerCase()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener('DOMContentLoaded', renderProfileView);
+    </script>
+</body>
+</html>

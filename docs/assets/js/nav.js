@@ -1,7 +1,8 @@
 ﻿function renderHeader(activePage) {
     let badgeHtml = `<span class="w-2 h-2 rounded-full bg-slate-400"></span> Public`;
     let badgeClasses = 'bg-slate-900 text-slate-300 border-slate-700';
-    let authBtnLabel = 'Enclave Login';
+    let badgeDest = "window.location.href='auth.html'";
+    let authBtnLabel = 'Log In / Sign Up';
     let authBtnAction = "window.location.href='auth.html'";
 
     try {
@@ -19,7 +20,14 @@
                 const safeName = String(s.name || st.lbl).replace(/[<>&"']/g, '');
                 badgeClasses = st.cls;
                 badgeHtml = `<span class="w-2 h-2 rounded-full ${st.dot} animate-pulse"></span> ${st.lbl} (${safeName})`;
-                authBtnLabel = 'Switch Role';
+                if (s.isRegisteredAccount) {
+                    badgeDest = "window.location.href='profile.html'";
+                    authBtnLabel = 'My Profile';
+                    authBtnAction = "window.location.href='profile.html'";
+                } else {
+                    authBtnLabel = 'Create Account';
+                    authBtnAction = "window.location.href='auth.html?tab=register'";
+                }
             }
         }
     } catch (e) {}
@@ -49,7 +57,7 @@
             <button onclick="triggerStripeCheckout('donation')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow accent-glow">
                 <i class="fas fa-heart text-amber-300"></i> Donate
             </button>
-            <div id="authStatusBadge" class="text-xs font-mono px-2.5 py-1 rounded-full border flex items-center gap-1.5 cursor-pointer ${badgeClasses}" onclick="window.location.href='auth.html'">
+            <div id="authStatusBadge" class="text-xs font-mono px-2.5 py-1 rounded-full border flex items-center gap-1.5 cursor-pointer ${badgeClasses}" onclick="${badgeDest}">
                 ${badgeHtml}
             </div>
             <button id="authBtn" onclick="${authBtnAction}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition accent-glow">

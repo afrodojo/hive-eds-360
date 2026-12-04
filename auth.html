@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enclave Access & Multi-Role Login | HIVE-360 • Bowie State University</title>
+    <title>Sign In &amp; Create Account | HIVE-360 • Bowie State University</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -31,25 +31,27 @@
     </script>
     <style>
         .glow-bsu-gold { box-shadow: 0 0 28px rgba(255, 209, 0, 0.16); }
-        .role-card-active { border-color: #FFD100 !important; background: rgba(255, 209, 0, 0.08) !important; box-shadow: 0 0 20px rgba(255, 209, 0, 0.15); }
+        .role-card-active { border-color: #FFD100 !important; background: rgba(255, 209, 0, 0.08) !important; box-shadow: 0 0 18px rgba(255, 209, 0, 0.14); }
+        .auth-tab-active { background-color: #FFD100 !important; color: #070707 !important; font-weight: 800; }
     </style>
 </head>
 <body class="bg-bsu-black text-slate-200 font-sans min-h-screen flex flex-col selection:bg-bsu-gold selection:text-black">
 
     <!-- Top Bar -->
-    <header class="border-b border-bsu-cardborder bg-bsu-black/90 backdrop-blur sticky top-0 z-50">
+    <header class="border-b border-bsu-cardborder bg-bsu-black/95 backdrop-blur sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="index.html" class="flex items-center space-x-3 text-white hover:text-bsu-gold transition-colors">
                 <div class="w-9 h-9 rounded border border-bsu-gold/60 bg-bsu-gold/10 flex items-center justify-center text-bsu-gold font-mono font-bold text-lg">⬡</div>
                 <div>
                     <div class="text-sm font-bold tracking-wider">HIVE-360 ENCLAVE GATEWAY</div>
-                    <div class="text-[11px] font-mono text-bsu-textdim">Role-Based Access • Bowie State University</div>
+                    <div class="text-[11px] font-mono text-bsu-textdim">Accounts &amp; Role-Based Access • Bowie State University</div>
                 </div>
             </a>
             <nav class="flex items-center gap-5 text-xs font-mono">
-                <a href="index.html" class="text-slate-300 hover:text-bsu-gold transition-colors">Enclave Topology</a>
+                <a href="index.html" class="text-slate-300 hover:text-bsu-gold transition-colors">Enclave Flow</a>
                 <a href="research.html" class="text-slate-300 hover:text-bsu-gold transition-colors">Research Hub</a>
                 <a href="about.html" class="text-slate-300 hover:text-bsu-gold transition-colors">About</a>
+                <a href="profile.html" id="navProfileLink" class="hidden text-bsu-gold font-bold hover:underline">My Profile</a>
             </nav>
         </div>
     </header>
@@ -59,15 +61,15 @@
         <!-- Hero -->
         <section class="text-center space-y-3 max-w-3xl mx-auto">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bsu-gold/10 border border-bsu-gold/40 text-bsu-gold text-xs font-mono font-bold">
-                <i class="ph ph-shield-check"></i> ZERO-TRUST ROLE-BASED PORTAL ACCESS
+                <i class="ph ph-shield-check"></i> PBKDF2-SHA256 SALTED ACCOUNTS &bull; ROLE-BASED ENCLAVE ACCESS
             </span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Sign In to the Sovereign AI Research Enclave</h1>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Sign In or Create Your Enclave Account</h1>
             <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Select your role below—Public Visitor, Academic / Peer Reviewer, Researcher / SBIR Partner, or Lab Administrator—to tailor telemetry visibility, research documentation links, and interactive enclave views per <code class="text-bsu-gold font-mono">telemetry_rbac.json</code>.
+                Create an account to customize your research profile, change passwords, and unlock role-appropriate enclave views—or enter immediately as a Public Visitor.
             </p>
         </section>
 
-        <!-- Active Session Banner (shown if already logged in) -->
+        <!-- Active Session Banner -->
         <section id="activeSessionBanner" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div class="space-y-1">
                 <div class="text-xs font-mono text-emerald-400 font-bold flex items-center gap-2">
@@ -76,120 +78,245 @@
                 <div id="activeSessionText" class="text-sm text-white font-semibold"></div>
                 <div id="activeSessionPerms" class="text-xs font-mono text-slate-400"></div>
             </div>
-            <div class="flex items-center gap-3 text-xs font-mono">
-                <a href="index.html" class="px-4 py-2 rounded bg-bsu-gold text-black font-bold hover:bg-bsu-goldhover transition">Open Enclave View →</a>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+                <a href="profile.html" id="bannerProfileBtn" class="px-4 py-2 rounded border border-bsu-gold/60 text-bsu-gold hover:bg-bsu-gold/10 font-bold transition">Edit Profile &amp; Password</a>
+                <a href="index.html" class="px-4 py-2 rounded bg-bsu-gold text-black font-bold hover:bg-bsu-goldhover transition">Open Enclave Flow &rarr;</a>
                 <button type="button" onclick="handleSignOut()" class="px-3 py-2 rounded border border-slate-700 text-slate-300 hover:border-red-500 hover:text-red-300 transition">Sign Out</button>
             </div>
         </section>
 
-        <!-- Multi-Role Selector + Sign-In Card -->
+        <!-- One-Time Recovery Key Reveal Modal/Banner (Shown immediately after Sign Up or Reset) -->
+        <section id="recoveryKeyBanner" class="hidden rounded-2xl border-2 border-bsu-gold bg-amber-950/35 p-6 space-y-4 glow-bsu-gold">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="text-xs font-mono text-bsu-gold font-bold flex items-center gap-2">
+                        <i class="ph ph-key text-base"></i> SAVE YOUR ONE-TIME RECOVERY KEY
+                    </div>
+                    <p class="text-xs text-slate-300 max-w-2xl">
+                        Your account is created and signed in! Store this 12-character Recovery Key somewhere safe—it is the only way to reset a forgotten password without a central mail server, and it is never shown again.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <code id="recoveryKeyValue" class="px-4 py-2 rounded-lg bg-black border border-bsu-gold text-bsu-gold font-mono text-base font-extrabold tracking-widest"></code>
+                    <button type="button" onclick="copyRecoveryKey()" class="px-3 py-2 rounded-lg border border-bsu-gold/50 bg-black text-xs font-mono text-white hover:bg-bsu-gold hover:text-black transition">
+                        <i class="ph ph-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-mono pt-2 border-t border-bsu-gold/25">
+                <a href="profile.html" class="px-4 py-2 rounded bg-bsu-gold text-black font-bold hover:bg-bsu-goldhover transition">Customize My Profile &rarr;</a>
+                <a href="index.html" class="px-4 py-2 rounded border border-slate-600 text-white hover:border-bsu-gold transition">Go to Live Enclave Flow &rarr;</a>
+                <span id="copyConfirmMsg" class="text-emerald-400 hidden">Copied to clipboard!</span>
+            </div>
+        </section>
+
+        <!-- Main Grid: Role Cards (Left) + Auth Card (Right) -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- Left 7 cols: 4 Audience Role Cards -->
-            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Public -->
-                <button type="button" id="card-PUBLIC" onclick="selectRole('PUBLIC')" class="text-left p-5 rounded-xl border border-bsu-cardborder bg-bsu-card hover:border-bsu-gold/50 transition-all space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-900 text-slate-300 border border-slate-700">OPEN ACCESS</span>
-                        <i class="ph ph-globe text-slate-400 text-xl"></i>
-                    </div>
-                    <h2 class="text-base font-bold text-white">Public / Community</h2>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Instant guest access to the animated Dual-Plane Enclave visualizer, Guardrail Simulator, and public research digests. Internal IPs redacted.
-                    </p>
-                    <div class="text-[11px] font-mono text-slate-400 pt-2 border-t border-bsu-cardborder">No password required</div>
-                </button>
-
-                <!-- Academic / Peer -->
-                <button type="button" id="card-ACADEMIC_PEER" onclick="selectRole('ACADEMIC_PEER')" class="text-left p-5 rounded-xl border border-bsu-cardborder bg-bsu-card hover:border-bsu-gold/50 transition-all space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">PEER REVIEW</span>
-                        <i class="ph ph-graduation-cap text-emerald-400 text-xl"></i>
-                    </div>
-                    <h2 class="text-base font-bold text-white">Academics, Faculty & Peers</h2>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        For university advisors, committee members, and CS doctoral peers. Unlocks anonymized Z3/RDMA benchmark metrics, EXP-001..004 protocols, and BibTeX library.
-                    </p>
-                    <div class="text-[11px] font-mono text-emerald-400 pt-2 border-t border-bsu-cardborder">.edu or academic affiliation</div>
-                </button>
-
-                <!-- Researcher / SBIR Partner -->
-                <button type="button" id="card-RESEARCHER" onclick="selectRole('RESEARCHER')" class="text-left p-5 rounded-xl border border-bsu-cardborder bg-bsu-card hover:border-bsu-gold/50 transition-all space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-950 text-amber-300 border border-amber-700">RESEARCH / SBIR</span>
-                        <i class="ph ph-flask text-bsu-gold text-xl"></i>
-                    </div>
-                    <h2 class="text-base font-bold text-white">Researchers & Defense Partners</h2>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        For collaborating labs, AFWERX/DARPA/STTR co-PIs, and enterprise evaluators. Unlocks full Dual-Plane IP topology, Plane 2 K4 RDMA specs, and RAG Studio links.
-                    </p>
-                    <div class="text-[11px] font-mono text-bsu-gold pt-2 border-t border-bsu-cardborder">Email + Organization required</div>
-                </button>
-
-                <!-- Lab Administrator -->
-                <button type="button" id="card-ADMIN" onclick="selectRole('ADMIN')" class="text-left p-5 rounded-xl border border-bsu-cardborder bg-bsu-card hover:border-bsu-gold/50 transition-all space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-950 text-indigo-300 border border-indigo-700">ENCLAVE OPS</span>
-                        <i class="ph ph-shield-star text-indigo-400 text-xl"></i>
-                    </div>
-                    <h2 class="text-base font-bold text-white">Enclave Administrator</h2>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Lab operator view enabling full Plane 1 & Plane 2 telemetry panels, SIEM AU-2 console shortcuts, and governance portal links.
-                    </p>
-                    <div class="text-[11px] font-mono text-indigo-300 pt-2 border-t border-bsu-cardborder">Authorized domain / lab operator</div>
-                </button>
-            </div>
-
-            <!-- Right 5 cols: Contextual Login Form -->
-            <div class="lg:col-span-5 rounded-2xl border border-bsu-gold/40 bg-bsu-card p-6 space-y-5 glow-bsu-gold">
-                <div class="border-b border-bsu-cardborder pb-3">
-                    <div class="text-[10px] font-mono text-bsu-gold uppercase tracking-wider">Selected Access Tier</div>
-                    <h2 id="formRoleTitle" class="text-lg font-bold text-white mt-0.5">Academics, Faculty & Peers</h2>
-                    <p id="formRoleSubtitle" class="text-xs text-slate-400 mt-1">Sign in with your academic email and institution to unlock peer-review views.</p>
+            <!-- Left 6 cols: Role Reference & Quick Role Selector -->
+            <div class="lg:col-span-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-mono font-bold text-bsu-gold uppercase tracking-wider">Enclave Access Roles</h2>
+                    <button type="button" onclick="enterAsPublicGuest()" class="text-xs font-mono px-3 py-1.5 rounded border border-slate-700 bg-bsu-card text-slate-200 hover:border-bsu-gold hover:text-bsu-gold transition">
+                        <i class="ph ph-globe"></i> Quick Public Guest Entry &rarr;
+                    </button>
                 </div>
 
-                <form id="enclaveAuthForm" onsubmit="handleRoleLogin(event)" class="space-y-4 text-xs font-mono">
-                    <div id="fieldNameGroup">
-                        <label for="inputName" class="block text-slate-400 mb-1">Full Name</label>
-                        <input type="text" id="inputName" placeholder="e.g., Dr. Jane Doe" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button type="button" id="card-PUBLIC" onclick="selectRole('PUBLIC')" class="text-left p-5 rounded-xl border border-bsu-cardborder bg-bsu-card hover:border-bsu-gold/50 transition-all space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-900 text-slate-300 border border-slate-700">OPEN ACCESS</span>
+                            <i class="ph ph-globe text-slate-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-white">Public / Community</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Live enclave animation, Guardrail Simulator, Plain-English Legend, and public research digests. Internal IPs redacted.
+                        </p>
+                    </button>
 
-                    <div id="fieldEmailGroup">
-                        <label for="inputEmail" class="block text-slate-400 mb-1">Email Address</label>
-                        <input type="email" id="inputEmail" placeholder="researcher@bowiestate.edu" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
-                    </div>
+                    <button type="button" id="card-ACADEMIC_PEER" onclick="selectRole('ACADEMIC_PEER')" class="text-left p-5 rounded-xl border border-bsu-cardborder bg-bsu-card hover:border-bsu-gold/50 transition-all space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-700">PEER REVIEW</span>
+                            <i class="ph ph-graduation-cap text-emerald-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-white">Academics, Faculty &amp; Peers</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Unlocks anonymized Z3/RDMA benchmarks, EXP-001..004 protocols, 20-paper BibTeX matrix, and 2027&ndash;2030 POS.
+                        </p>
+                    </button>
 
-                    <div id="fieldOrgGroup">
-                        <label for="inputOrg" class="block text-slate-400 mb-1">Institution / Organization</label>
-                        <input type="text" id="inputOrg" placeholder="e.g., Bowie State University CS Dept" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
-                    </div>
+                    <button type="button" id="card-RESEARCHER" onclick="selectRole('RESEARCHER')" class="text-left p-5 rounded-xl border border-bsu-cardborder bg-bsu-card hover:border-bsu-gold/50 transition-all space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-950 text-amber-300 border border-amber-700">RESEARCH / SBIR</span>
+                            <i class="ph ph-flask text-bsu-gold text-xl"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-white">Researchers &amp; Partners</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Unlocks full Dual-Plane IP topology, Plane 2 K4 RDMA Cyberdeck specs, and RAG Studio links.
+                        </p>
+                    </button>
 
-                    <div id="fieldDestinationGroup">
-                        <label for="selectDestination" class="block text-slate-400 mb-1">Launch Destination</label>
-                        <select id="selectDestination" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
-                            <option value="index.html">Live Enclave Animation & Telemetry (index.html)</option>
-                            <option value="research.html">Doctoral Research Hub & Live Digests (research.html)</option>
-                            <option value="about.html">Doctoral Student Profile & POS (about.html)</option>
-                            <option value="RAG-console.html">Tactical RAG Studio (RAG-console.html)</option>
-                            <option value="portal.html">EDS-360 SOC Command Portal (portal.html)</option>
+                    <button type="button" id="card-ADMIN" onclick="selectRole('ADMIN')" class="text-left p-5 rounded-xl border border-bsu-cardborder bg-bsu-card hover:border-bsu-gold/50 transition-all space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-950 text-indigo-300 border border-indigo-700">ENCLAVE OPS</span>
+                            <i class="ph ph-shield-star text-indigo-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-white">Enclave Administrator</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Authorized lab operators (@eds-360.com / @bowiestate.edu). Full Plane 1 &amp; 2 telemetry + SOC Portal links.
+                        </p>
+                    </button>
+                </div>
+
+                <!-- Selected Role Permissions Preview -->
+                <div class="rounded-xl border border-bsu-cardborder bg-black/70 p-4 space-y-2">
+                    <div class="text-[10px] font-mono text-bsu-gold uppercase font-bold">Unlocked Views for <span id="selectedRoleLabel">Academic / Peer Reviewer</span></div>
+                    <ul id="rolePermsList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono text-slate-300"></ul>
+                </div>
+            </div>
+
+            <!-- Right 6 cols: Tabbed Account Card (Sign In / Create Account / Reset Password) -->
+            <div class="lg:col-span-6 rounded-2xl border border-bsu-gold/40 bg-bsu-card p-6 space-y-5 glow-bsu-gold">
+
+                <!-- Auth Mode Tabs -->
+                <div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-black border border-bsu-cardborder text-xs font-mono">
+                    <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="auth-tab-active py-2 rounded-lg transition text-center">Sign In</button>
+                    <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-400 hover:text-white transition text-center">Create Account</button>
+                    <button type="button" id="tab-reset" onclick="switchAuthTab('reset')" class="py-2 rounded-lg text-slate-400 hover:text-white transition text-center">Reset Password</button>
+                </div>
+
+                <div id="authFeedback" class="hidden p-3 rounded-lg text-xs font-mono"></div>
+
+                <!-- TAB 1: SIGN IN FORM -->
+                <form id="panel-signin" onsubmit="handleSignIn(event)" class="space-y-4 text-xs font-mono">
+                    <div>
+                        <label for="loginEmail" class="block text-slate-400 mb-1">Email Address</label>
+                        <input type="email" id="loginEmail" required autocomplete="email" placeholder="you@bowiestate.edu" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label for="loginPassword" class="text-slate-400">Password</label>
+                            <button type="button" onclick="switchAuthTab('reset')" class="text-[11px] text-bsu-gold hover:underline">Forgot password?</button>
+                        </div>
+                        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                    </div>
+                    <div>
+                        <label for="loginDest" class="block text-slate-400 mb-1">After Sign In, Go To</label>
+                        <select id="loginDest" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                            <option value="index.html">Live Enclave Animation &amp; Telemetry (index.html)</option>
+                            <option value="profile.html">My Profile &amp; Account Settings (profile.html)</option>
+                            <option value="research.html">Doctoral Research Hub &amp; Live Digests (research.html)</option>
+                            <option value="about.html">Doctoral Student Bio (about.html)</option>
                         </select>
                     </div>
+                    <button type="submit" id="btnSignIn" class="w-full py-3 rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-extrabold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(255,209,0,0.25)]">
+                        Sign In &rarr;
+                    </button>
+                    <div class="text-center text-slate-400 pt-1">
+                        New here? <button type="button" onclick="switchAuthTab('register')" class="text-bsu-gold font-bold hover:underline">Create a free account</button>
+                    </div>
+                </form>
 
-                    <!-- Permissions Preview -->
-                    <div class="rounded-lg bg-black/70 border border-bsu-cardborder p-3 space-y-1.5">
-                        <div class="text-[10px] text-bsu-gold uppercase font-bold">Unlocked Views for This Role</div>
-                        <ul id="rolePermsList" class="text-[11px] text-slate-300 space-y-1"></ul>
+                <!-- TAB 2: CREATE ACCOUNT FORM -->
+                <form id="panel-register" onsubmit="handleRegister(event)" class="hidden space-y-3.5 text-xs font-mono">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="regName" class="block text-slate-400 mb-1">Full Name *</label>
+                            <input type="text" id="regName" required autocomplete="name" placeholder="Dr. Jane Doe" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                        </div>
+                        <div>
+                            <label for="regRole" class="block text-slate-400 mb-1">Access Role *</label>
+                            <select id="regRole" onchange="selectRole(this.value)" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                                <option value="ACADEMIC_PEER">Academic / Peer Reviewer</option>
+                                <option value="RESEARCHER">Researcher / SBIR Partner</option>
+                                <option value="PUBLIC">Public / Community</option>
+                                <option value="ADMIN">Enclave Admin (@eds-360 / @bowiestate)</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <div id="authFeedback" class="hidden p-3 rounded-lg text-xs"></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="regEmail" class="block text-slate-400 mb-1">Email Address *</label>
+                            <input type="email" id="regEmail" required autocomplete="email" placeholder="jane.doe@bowiestate.edu" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                        </div>
+                        <div>
+                            <label for="regOrg" class="block text-slate-400 mb-1">Institution / Organization</label>
+                            <input type="text" id="regOrg" autocomplete="organization" placeholder="Bowie State University CS" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                        </div>
+                    </div>
 
-                    <button type="submit" id="submitLoginBtn" class="w-full py-3 rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-extrabold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(255,209,0,0.25)]">
-                        Enter Enclave Portal →
+                    <div>
+                        <label for="regTitle" class="block text-slate-400 mb-1">Title / Focus Area (Optional)</label>
+                        <input type="text" id="regTitle" placeholder="e.g., Professor of Cybersecurity, SBIR Evaluator, Ph.D. Student" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="regPassword" class="block text-slate-400 mb-1">Password (min 8 chars) *</label>
+                            <input type="password" id="regPassword" required minlength="8" autocomplete="new-password" oninput="updateStrengthMeter('regPassword','regStrengthBar','regStrengthLabel')" placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                        </div>
+                        <div>
+                            <label for="regPasswordConfirm" class="block text-slate-400 mb-1">Confirm Password *</label>
+                            <input type="password" id="regPasswordConfirm" required minlength="8" autocomplete="new-password" placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                        </div>
+                    </div>
+
+                    <!-- Password Strength Meter -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[10px]">
+                            <span class="text-slate-500">Password Strength</span>
+                            <span id="regStrengthLabel" class="text-slate-500 font-bold">Enter password</span>
+                        </div>
+                        <div class="h-1.5 w-full rounded-full bg-slate-900 overflow-hidden">
+                            <div id="regStrengthBar" class="h-full w-0 bg-slate-700 transition-all duration-200"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnRegister" class="w-full py-3 rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-extrabold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(255,209,0,0.25)]">
+                        Create Account &amp; Sign In &rarr;
+                    </button>
+                </form>
+
+                <!-- TAB 3: RESET PASSWORD FORM -->
+                <form id="panel-reset" onsubmit="handlePasswordReset(event)" class="hidden space-y-4 text-xs font-mono">
+                    <p class="text-slate-400 font-sans text-xs leading-relaxed">
+                        Enter your account email and the 12-character <strong>Recovery Key</strong> issued when you created your account to set a new password.
+                    </p>
+                    <div>
+                        <label for="resetEmail" class="block text-slate-400 mb-1">Account Email *</label>
+                        <input type="email" id="resetEmail" required placeholder="you@bowiestate.edu" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                    </div>
+                    <div>
+                        <label for="resetKey" class="block text-slate-400 mb-1">Recovery Key *</label>
+                        <input type="text" id="resetKey" required placeholder="XXXX-XXXX-XXXX" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-bsu-gold uppercase tracking-widest focus:outline-none focus:border-bsu-gold">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="resetNewPass" class="block text-slate-400 mb-1">New Password (min 8 chars) *</label>
+                            <input type="password" id="resetNewPass" required minlength="8" oninput="updateStrengthMeter('resetNewPass','resetStrengthBar','resetStrengthLabel')" placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                        </div>
+                        <div>
+                            <label for="resetConfirmPass" class="block text-slate-400 mb-1">Confirm New Password *</label>
+                            <input type="password" id="resetConfirmPass" required minlength="8" placeholder="••••••••••••" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[10px]">
+                            <span class="text-slate-500">New Password Strength</span>
+                            <span id="resetStrengthLabel" class="text-slate-500 font-bold">Enter password</span>
+                        </div>
+                        <div class="h-1.5 w-full rounded-full bg-slate-900 overflow-hidden">
+                            <div id="resetStrengthBar" class="h-full w-0 bg-slate-700 transition-all duration-200"></div>
+                        </div>
+                    </div>
+                    <button type="submit" id="btnReset" class="w-full py-3 rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-extrabold uppercase tracking-wider transition-all">
+                        Reset Password &amp; Rotate Recovery Key &rarr;
                     </button>
                 </form>
 
                 <p class="text-[10px] font-mono text-slate-500 leading-relaxed border-t border-bsu-cardborder pt-3">
-                    <i class="ph ph-lock-simple text-bsu-gold"></i> Note: Static GitHub Pages sessions manage UI telemetry redaction locally in your browser. Privileged Plane 1 enclave endpoints enforce hardware FIDO2/YubiKey and server-side RBAC headers independently.
+                    <i class="ph ph-lock-simple text-bsu-gold"></i> Security Note: Passwords are never stored in plaintext—every account uses per-user 16-byte random salts with Web Crypto <code class="text-slate-400">PBKDF2-HMAC-SHA256</code> (150,000 iterations) in your browser vault. Privileged Plane 1 enclave endpoints enforce server-side RBAC &amp; hardware FIDO2/YubiKey independently.
                 </p>
             </div>
         </section>
@@ -198,11 +325,11 @@
         <section class="space-y-4 pt-4 border-t border-bsu-cardborder">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h2 class="text-lg font-bold text-white">Optional Membership & Research Sponsorship Tiers</h2>
+                    <h2 class="text-lg font-bold text-white">Optional Membership &amp; Research Sponsorship Tiers</h2>
                     <p class="text-xs font-mono text-bsu-textdim">Support open doctoral research or request dedicated SBIR / enterprise collaboration</p>
                 </div>
                 <a href="mailto:dassenseibsu@pm.me?subject=Enclave%20Research%20Access%20Inquiry" class="text-xs font-mono text-bsu-gold hover:underline">
-                    Need verified partner credentials? Email dassenseibsu@pm.me →
+                    Need verified partner credentials? Email dassenseibsu@pm.me &rarr;
                 </a>
             </div>
 
@@ -213,31 +340,23 @@
                         <h3 class="text-sm font-bold text-white">Basic Member</h3>
                         <p class="text-slate-400">Public dissertation logs, live telemetry ingress views, and community research dispatches.</p>
                     </div>
-                    <a href="https://buy.stripe.com/9B6aERdRY0ygdVz40p5os05" target="_blank" class="w-full py-2 text-center rounded-lg border border-bsu-gold/40 text-bsu-gold hover:bg-bsu-gold/10 font-mono font-bold transition">
-                        Basic Tier →
-                    </a>
+                    <a href="https://buy.stripe.com/9B6aERdRY0ygdVz40p5os05" target="_blank" class="w-full py-2 text-center rounded-lg border border-bsu-gold/40 text-bsu-gold hover:bg-bsu-gold/10 font-mono font-bold transition">Basic Tier &rarr;</a>
                 </div>
-
                 <div class="rounded-xl border border-bsu-gold/60 bg-bsu-card p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
                         <span class="text-[10px] px-2 py-0.5 bg-bsu-gold text-black rounded font-mono font-bold">ACADEMIC</span>
                         <h3 class="text-sm font-bold text-white">Academic Member</h3>
                         <p class="text-slate-400">Early-access preprints, formal Z3/SMT notebooks, and NIST SP 800-171 / CMMC research toolkits.</p>
                     </div>
-                    <a href="https://buy.stripe.com/3cI6oB7tA94M3gV68x5os06" target="_blank" class="w-full py-2 text-center rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-mono font-bold transition">
-                        Academic Tier →
-                    </a>
+                    <a href="https://buy.stripe.com/3cI6oB7tA94M3gV68x5os06" target="_blank" class="w-full py-2 text-center rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-mono font-bold transition">Academic Tier &rarr;</a>
                 </div>
-
                 <div class="rounded-xl border border-bsu-cardborder bg-bsu-card p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
                         <span class="text-[10px] px-2 py-0.5 bg-slate-900 text-bsu-gold border border-bsu-gold/30 rounded font-mono font-bold">ENTERPRISE / SBIR</span>
-                        <h3 class="text-sm font-bold text-white">Business & Defense Tier</h3>
+                        <h3 class="text-sm font-bold text-white">Business &amp; Defense Tier</h3>
                         <p class="text-slate-400">Multi-node enclave evaluation, custom adversarial threat scenarios, and dual-use SBIR collaboration.</p>
                     </div>
-                    <a href="https://buy.stripe.com/4gM8wJ5ls5SA4kZfJ75os07" target="_blank" class="w-full py-2 text-center rounded-lg border border-bsu-gold/40 text-bsu-gold hover:bg-bsu-gold/10 font-mono font-bold transition">
-                        Business Tier →
-                    </a>
+                    <a href="https://buy.stripe.com/4gM8wJ5ls5SA4kZfJ75os07" target="_blank" class="w-full py-2 text-center rounded-lg border border-bsu-gold/40 text-bsu-gold hover:bg-bsu-gold/10 font-mono font-bold transition">Business Tier &rarr;</a>
                 </div>
             </div>
         </section>
@@ -245,115 +364,184 @@
 
     <footer class="border-t border-bsu-cardborder bg-bsu-black py-6 text-center text-xs text-bsu-textdim font-mono">
         <p>&copy; 2026 Asaad Morman &bull; Doctoral Student &bull; Bowie State University</p>
-        <p class="mt-1">hive.eds-360.com &bull; Sovereign AI Enclave &bull; Role-Based Portal Gateway</p>
+        <p class="mt-1">hive.eds-360.com &bull; Sovereign AI Enclave &bull; Self-Service Account Gateway</p>
     </footer>
 
     <script src="assets/js/enclave-session.js"></script>
     <script>
         let selectedRole = 'ACADEMIC_PEER';
+        let activeTab = 'signin';
 
-        const roleCopy = {
-            PUBLIC: {
-                title: 'Public / Community Visitor',
-                subtitle: 'Enter immediately as a guest—no account or email required.',
-                button: 'Enter as Public Visitor →',
-                requireEmail: false,
-                requireOrg: false
-            },
-            ACADEMIC_PEER: {
-                title: 'Academics, Faculty & Peer Reviewers',
-                subtitle: 'Enter your academic email and university/department to unlock peer-review metrics & protocols.',
-                button: 'Sign In as Academic / Peer →',
-                requireEmail: true,
-                requireOrg: true
-            },
-            RESEARCHER: {
-                title: 'Researchers & Defense / SBIR Partners',
-                subtitle: 'Enter your research email and organization to inspect full Dual-Plane IP topology & RDMA specs.',
-                button: 'Sign In as Researcher / Partner →',
-                requireEmail: true,
-                requireOrg: true
-            },
-            ADMIN: {
-                title: 'Enclave Administrator',
-                subtitle: 'Sign in with an authorized @eds-360.com or BSU lab operator email for full operations view.',
-                button: 'Sign In as Enclave Admin →',
-                requireEmail: true,
-                requireOrg: false
+        function showFeedback(type, msg) {
+            const box = document.getElementById('authFeedback');
+            box.classList.remove('hidden');
+            if (type === 'error') {
+                box.className = 'p-3 rounded-lg text-xs font-mono bg-red-950/75 border border-red-500 text-red-200 block';
+            } else if (type === 'info') {
+                box.className = 'p-3 rounded-lg text-xs font-mono bg-amber-950/75 border border-amber-500 text-amber-200 block';
+            } else {
+                box.className = 'p-3 rounded-lg text-xs font-mono bg-emerald-950/75 border border-emerald-500 text-emerald-200 block';
             }
-        };
+            box.textContent = msg;
+        }
+
+        function clearFeedback() {
+            document.getElementById('authFeedback').classList.add('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            activeTab = tab;
+            clearFeedback();
+            ['signin', 'register', 'reset'].forEach(t => {
+                const btn = document.getElementById('tab-' + t);
+                const panel = document.getElementById('panel-' + t);
+                if (t === tab) {
+                    btn.classList.add('auth-tab-active');
+                    btn.classList.remove('text-slate-400');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('auth-tab-active');
+                    btn.classList.add('text-slate-400');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
 
         function selectRole(roleId) {
-            selectedRole = roleId;
+            selectedRole = HiveSession.ROLE_PROFILES[roleId] ? roleId : 'ACADEMIC_PEER';
             ['PUBLIC', 'ACADEMIC_PEER', 'RESEARCHER', 'ADMIN'].forEach(id => {
                 const card = document.getElementById('card-' + id);
                 if (!card) return;
-                if (id === roleId) card.classList.add('role-card-active');
+                if (id === selectedRole) card.classList.add('role-card-active');
                 else card.classList.remove('role-card-active');
             });
 
-            const copy = roleCopy[roleId];
-            const profile = HiveSession.ROLE_PROFILES[roleId];
-            document.getElementById('formRoleTitle').textContent = copy.title;
-            document.getElementById('formRoleSubtitle').textContent = copy.subtitle;
-            document.getElementById('submitLoginBtn').textContent = copy.button;
+            const regSelect = document.getElementById('regRole');
+            if (regSelect && regSelect.value !== selectedRole) regSelect.value = selectedRole;
 
-            const isPublic = roleId === 'PUBLIC';
-            document.getElementById('fieldNameGroup').classList.toggle('hidden', isPublic);
-            document.getElementById('fieldEmailGroup').classList.toggle('hidden', isPublic);
-            document.getElementById('fieldOrgGroup').classList.toggle('hidden', !copy.requireOrg);
-
-            const permsEl = document.getElementById('rolePermsList');
-            permsEl.innerHTML = profile.permissions
+            const profile = HiveSession.ROLE_PROFILES[selectedRole];
+            document.getElementById('selectedRoleLabel').textContent = profile.label;
+            document.getElementById('rolePermsList').innerHTML = profile.permissions
                 .map(p => `<li class="flex items-center gap-1.5"><span class="text-bsu-gold">✓</span> ${HiveSession.escapeHtml(p)}</li>`)
                 .join('');
-
-            const feedback = document.getElementById('authFeedback');
-            feedback.classList.add('hidden');
         }
 
-        function handleRoleLogin(event) {
-            event.preventDefault();
-            const copy = roleCopy[selectedRole];
-            const name = document.getElementById('inputName').value.trim();
-            const email = document.getElementById('inputEmail').value.trim();
-            const org = document.getElementById('inputOrg').value.trim();
-            const dest = document.getElementById('selectDestination').value;
-            const feedback = document.getElementById('authFeedback');
+        function updateStrengthMeter(inputId, barId, labelId) {
+            const val = document.getElementById(inputId).value;
+            const res = HiveSession.evaluatePasswordStrength(val);
+            const bar = document.getElementById(barId);
+            const lbl = document.getElementById(labelId);
+            bar.style.width = res.pct + '%';
+            bar.className = `h-full transition-all duration-200 ${res.barColor}`;
+            lbl.textContent = res.label;
+            lbl.className = `font-bold ${res.color}`;
+        }
 
-            if (copy.requireEmail && (!email || !email.includes('@'))) {
-                feedback.className = 'p-3 rounded-lg text-xs bg-red-950/70 border border-red-500 text-red-200 block';
-                feedback.textContent = 'Please enter a valid email address for this role.';
-                return;
-            }
-            if (copy.requireOrg && !org) {
-                feedback.className = 'p-3 rounded-lg text-xs bg-red-950/70 border border-red-500 text-red-200 block';
-                feedback.textContent = 'Please provide your university, lab, or organization name.';
-                return;
-            }
-            if (selectedRole === 'ADMIN') {
-                const lower = email.toLowerCase();
-                const isAuthorizedDomain = lower.endsWith('@eds-360.com') || lower === 'dassenseibsu@pm.me' || lower.endsWith('@bowiestate.edu');
-                if (!isAuthorizedDomain) {
-                    feedback.className = 'p-3 rounded-lg text-xs bg-red-950/70 border border-red-500 text-red-200 block';
-                    feedback.textContent = 'Admin view requires an authorized @eds-360.com, @bowiestate.edu, or lab coordinator email.';
-                    return;
-                }
-            }
-
-            const session = HiveSession.setSession({
-                role: selectedRole,
-                name: name || (selectedRole === 'PUBLIC' ? 'Public Visitor' : email.split('@')[0]),
-                email: email || 'guest@public.visitor',
-                affiliation: org || (selectedRole === 'PUBLIC' ? 'Open Public View' : 'EDS-360 / BSU Lab')
+        function enterAsPublicGuest() {
+            HiveSession.setSession({
+                isRegisteredAccount: false,
+                role: 'PUBLIC',
+                name: 'Public Visitor',
+                email: 'guest@public.visitor',
+                affiliation: 'Open Public View'
             });
+            window.location.href = 'index.html';
+        }
 
-            feedback.className = 'p-3 rounded-lg text-xs bg-emerald-950/70 border border-emerald-500 text-emerald-200 block';
-            feedback.textContent = `Signed in as ${HiveSession.ROLE_PROFILES[session.role].label}. Launching ${dest}...`;
+        async function handleSignIn(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnSignIn');
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const dest = document.getElementById('loginDest').value;
 
-            setTimeout(() => {
-                window.location.href = dest;
-            }, 450);
+            btn.disabled = true;
+            showFeedback('info', 'Verifying PBKDF2-SHA256 credentials...');
+            try {
+                const { account } = await HiveSession.authenticateAccount(email, password);
+                showFeedback('success', `Welcome back, ${account.name}! Redirecting to ${dest}...`);
+                setTimeout(() => { window.location.href = dest; }, 450);
+            } catch (err) {
+                showFeedback('error', err.message);
+                btn.disabled = false;
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnRegister');
+            const password = document.getElementById('regPassword').value;
+            const confirmPass = document.getElementById('regPasswordConfirm').value;
+
+            if (password !== confirmPass) {
+                showFeedback('error', 'Passwords do not match.');
+                return;
+            }
+
+            btn.disabled = true;
+            showFeedback('info', 'Deriving salted PBKDF2-SHA256 key (150,000 iterations)...');
+            try {
+                const { account, recoveryKey } = await HiveSession.registerAccount({
+                    name: document.getElementById('regName').value,
+                    email: document.getElementById('regEmail').value,
+                    role: document.getElementById('regRole').value,
+                    affiliation: document.getElementById('regOrg').value,
+                    title: document.getElementById('regTitle').value,
+                    password
+                });
+
+                showFeedback('success', `Account created for ${account.name} (${account.email}). Save your Recovery Key above!`);
+                document.getElementById('recoveryKeyValue').textContent = recoveryKey;
+                document.getElementById('recoveryKeyBanner').classList.remove('hidden');
+                document.getElementById('recoveryKeyBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                refreshSessionBanner();
+            } catch (err) {
+                showFeedback('error', err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function handlePasswordReset(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnReset');
+            const newPass = document.getElementById('resetNewPass').value;
+            const confirmPass = document.getElementById('resetConfirmPass').value;
+
+            if (newPass !== confirmPass) {
+                showFeedback('error', 'New passwords do not match.');
+                return;
+            }
+
+            btn.disabled = true;
+            showFeedback('info', 'Verifying Recovery Key and rotating salted password hash...');
+            try {
+                const { account, newRecoveryKey } = await HiveSession.resetPasswordWithRecoveryKey(
+                    document.getElementById('resetEmail').value,
+                    document.getElementById('resetKey').value,
+                    newPass
+                );
+                showFeedback('success', `Password reset for ${account.email}! Save your newly rotated Recovery Key above.`);
+                document.getElementById('recoveryKeyValue').textContent = newRecoveryKey;
+                document.getElementById('recoveryKeyBanner').classList.remove('hidden');
+                document.getElementById('recoveryKeyBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                refreshSessionBanner();
+            } catch (err) {
+                showFeedback('error', err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function copyRecoveryKey() {
+            const keyText = document.getElementById('recoveryKeyValue').textContent;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(keyText).then(() => {
+                    const msg = document.getElementById('copyConfirmMsg');
+                    msg.classList.remove('hidden');
+                    setTimeout(() => msg.classList.add('hidden'), 2500);
+                });
+            }
         }
 
         function handleSignOut() {
@@ -361,18 +549,39 @@
             window.location.reload();
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const { authenticated, session, profile } = HiveSession.getActiveProfile();
+        function refreshSessionBanner() {
+            const { authenticated, isRegisteredAccount, session, profile } = HiveSession.getActiveProfile();
+            const banner = document.getElementById('activeSessionBanner');
+            const navProf = document.getElementById('navProfileLink');
+            const bannerProfBtn = document.getElementById('bannerProfileBtn');
+
             if (authenticated && session) {
-                const banner = document.getElementById('activeSessionBanner');
                 banner.classList.remove('hidden');
                 document.getElementById('activeSessionText').textContent =
                     `${session.name} (${profile.label})${session.affiliation ? ' — ' + session.affiliation : ''}`;
                 document.getElementById('activeSessionPerms').textContent =
                     `Visibility Policy: ${profile.redactionLevel} • Access: ${profile.permissions.join(' | ')}`;
+                if (isRegisteredAccount) {
+                    navProf.classList.remove('hidden');
+                    bannerProfBtn.classList.remove('hidden');
+                } else {
+                    navProf.classList.add('hidden');
+                    bannerProfBtn.classList.add('hidden');
+                }
                 selectRole(session.role);
             } else {
-                selectRole('ACADEMIC_PEER');
+                banner.classList.add('hidden');
+                navProf.classList.add('hidden');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            selectRole('ACADEMIC_PEER');
+            refreshSessionBanner();
+            const params = new URLSearchParams(window.location.search);
+            const requestedTab = params.get('tab');
+            if (requestedTab === 'register' || requestedTab === 'reset' || requestedTab === 'signin') {
+                switchAuthTab(requestedTab);
             }
         });
     </script>

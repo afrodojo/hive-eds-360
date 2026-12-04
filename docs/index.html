@@ -677,7 +677,11 @@
             policy.textContent = ` • Policy: ${profile.redactionLevel}`;
 
             if (authenticated) {
-                actions.innerHTML = `<a href="auth.html" class="text-bsu-gold hover:underline">Switch Role</a>`;
+                actions.innerHTML = session && session.isRegisteredAccount
+                    ? `<a href="profile.html" class="text-bsu-gold hover:underline font-bold">Edit Profile &amp; Password</a><a href="auth.html" class="text-slate-400 hover:text-white">Switch Account</a>`
+                    : `<a href="auth.html?tab=register" class="text-bsu-gold hover:underline font-bold">Create Account &rarr;</a>`;
+            } else {
+                actions.innerHTML = `<a href="auth.html?tab=signin" class="text-bsu-gold hover:underline font-bold">Sign In</a><span class="text-slate-600">|</span><a href="auth.html?tab=register" class="text-emerald-400 hover:underline font-bold">Create Account &rarr;</a>`;
             }
 
             // Toggle node IPs inside cards & SVG diagram per telemetry_rbac.json
