@@ -1,6 +1,6 @@
 # Doctoral Research Agenda & Pre-Proposal Blueprint
 
-- **Candidate:** Asaad Morman
+- **Doctoral Student:** Asaad Morman
 - **Degree:** Doctor of Science (D.Sc.) in Computer Science, Bowie State University (Approved 72-Credit POS, 2027–2030; Coordinator: Dr. Hoda El-Sayed)
 - **Working Title:** *Deterministic Guardrails & Architecture for Sovereign AI Enclaves in High-Assurance Environments (`eds-formal-rag`)*
 - **Status:** Draft v0.2 (Pre-Proposal / Qualifying Exam Preparation)

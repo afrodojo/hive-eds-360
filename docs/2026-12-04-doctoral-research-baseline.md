@@ -1,7 +1,7 @@
 # Enclave Research Digest — 2026-12-04
 
 **Status:** Approved 2027–2030 POS, Plane 2 Cyberdeck Blueprint & All 4 Experiment Protocols Ready  
-**Researcher:** Asaad Morman — Doctor of Science in Computer Science Candidate, Bowie State University  
+**Researcher:** Asaad Morman — Doctoral Student, Bowie State University  
 **Dissertation Focus:** Deterministic Guardrails & Architecture for Sovereign AI Enclaves in High-Assurance Environments (`eds-formal-rag`)
 
 ---

@@ -9,6 +9,9 @@ deploy-site/
 .env
 .env.local
 
+# Cloudflare Wrangler local cache
+.wrangler/
+
 # Python artifacts
 __pycache__/
 *.py[cod]
@@ -23,6 +26,3 @@ __pycache__/
 *.log
 *.out
 *.synctex.gz
-
-# Cloudflare Wrangler local cache
-.wrangler/
