@@ -6,6 +6,7 @@ This directory is the central documentation and governance layer for Asaad Morma
 
 | Path | Purpose |
 | :--- | :--- |
+| [`glossary-and-plain-english-legend.md`](glossary-and-plain-english-legend.md) | Everyday plain-English legend for all animation colors, equations, symbols, acronyms, and theories with examples |
 | [`proposal/research-agenda.md`](proposal/research-agenda.md) | Working problem statement, research questions (RQ1–RQ4), threat model, hypotheses, and dual-plane architecture |
 | [`literature/references.bib`](literature/references.bib) | Master BibTeX database (20 verified peer-reviewed papers, 5 per pillar) |
 | [`literature/reading-matrix.md`](literature/reading-matrix.md) | Qualifying exam literature synthesis matrix and cross-pillar positioning threads |

@@ -46,6 +46,7 @@ hive-eds-360-main/
 ├── CITATION.cff                           # Machine-readable academic citation metadata
 ├── research/                              # Core doctoral research workspace
 │   ├── README.md                          # Research workflow & milestone index
+│   ├── glossary-and-plain-english-legend.md # Everyday guide to symbols, equations, acronyms & theories
 │   ├── proposal/
 │   │   └── research-agenda.md             # Problem statement, RQs, threat model & dual-plane architecture
 │   ├── literature/
