@@ -144,8 +144,8 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                         <h2 class="text-lg font-bold text-white tracking-tight">Live Sovereign Enclave Data-Flow &amp; Verification Motion</h2>
                     </div>
-                    <p class="text-xs font-mono text-bsu-textdim mt-0.5">
-                        Real-time visualization of Plane 1 Ring-0 eBPF egress quarantine, Merkle-DAG DP retrieval, Z3 SMT logit masking (L&#x0302; = L + log &Phi;), and Plane 2 4-node K4 Thunderbolt 5 RDMA tensor sync.
+                    <p class="text-xs font-mono text-slate-300 mt-1">
+                        Real-time visualization of Plane 1 Ring-0 eBPF egress quarantine, Merkle-DAG DP retrieval, Z3 SMT logit masking (L_hat = L + log &Phi;), and Plane 2 4-node K4 Thunderbolt 5 RDMA tensor sync.
                     </p>
                 </div>
 
@@ -170,8 +170,8 @@
 
             <!-- Interactive SVG Motion Canvas -->
             <div class="relative enclave-grid-bg p-3 sm:p-5 overflow-x-auto">
-                <div class="min-w-[820px]">
-                    <svg id="enclaveSvg" viewBox="0 0 1040 420" class="w-full h-auto select-none">
+                <div class="min-w-[840px]">
+                    <svg id="enclaveSvg" viewBox="0 0 1040 468" class="w-full h-auto select-none">
                         <defs>
                             <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%">
                                 <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -186,191 +186,191 @@
                                 <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
                             </filter>
                             <linearGradient id="plane1Grad" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#11131a" stop-opacity="0.92" />
-                                <stop offset="100%" stop-color="#090a0e" stop-opacity="0.95" />
+                                <stop offset="0%" stop-color="#11131a" stop-opacity="0.94" />
+                                <stop offset="100%" stop-color="#090a0e" stop-opacity="0.97" />
                             </linearGradient>
                             <linearGradient id="plane2Grad" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#0d141c" stop-opacity="0.92" />
-                                <stop offset="100%" stop-color="#080b10" stop-opacity="0.96" />
+                                <stop offset="0%" stop-color="#0d141c" stop-opacity="0.94" />
+                                <stop offset="100%" stop-color="#080b10" stop-opacity="0.97" />
                             </linearGradient>
                         </defs>
 
-                        <!-- PLANE 1 BOUNDARY BOX -->
-                        <rect x="135" y="20" width="765" height="200" rx="14" fill="url(#plane1Grad)" stroke="#FFD100" stroke-opacity="0.35" stroke-width="1.5" />
-                        <text x="152" y="42" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
-                            PLANE 1 // SOVEREIGN LINUX SECURITY &amp; VERIFICATION ENCLAVE (fips=1, ZERO EXTERNAL ROUTES)
-                        </text>
-                        <text id="svgPlane1Subnet" x="884" y="42" text-anchor="end" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="10">
-                            SUBNET: [REDACTED]
-                        </text>
-
-                        <!-- eBPF RING-0 QUARANTINE SHIELD (Vertical Barrier on Left Edge of Plane 1) -->
-                        <line x1="135" y1="30" x2="135" y2="210" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4" class="shield-pulse" />
-                        <rect x="20" y="24" width="102" height="50" rx="8" fill="#1f0a0a" stroke="#ef4444" stroke-opacity="0.7" stroke-width="1.2" />
-                        <text x="71" y="44" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">EXTERNAL NET</text>
-                        <text x="71" y="60" text-anchor="middle" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="9">0% EGRESS</text>
-
-                        <!-- QUERY INGRESS BOX -->
-                        <rect x="16" y="102" width="106" height="56" rx="10" fill="#0f1013" stroke="#64748b" stroke-width="1.2" />
-                        <text x="69" y="125" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">QUERY INGRESS</text>
-                        <text x="69" y="142" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">mTLS 1.3 / Loopback</text>
-
-                        <!-- VERIFIED OUTPUT BOX -->
-                        <rect id="svgOutputBox" x="916" y="102" width="110" height="56" rx="10" fill="#0d1b14" stroke="#10b981" stroke-width="1.4" />
-                        <text id="svgOutputTitle" x="971" y="125" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">VERIFIED OUT</text>
-                        <text id="svgOutputSub" x="971" y="142" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="9">&Phi;=1 &bull; SHA-384</text>
-
-                        <!-- PIPELINE CONNECTOR PATHS (Plane 1) -->
-                        <path id="pathIngress" d="M 122 130 L 160 130" stroke="#94a3b8" stroke-width="2" fill="none" class="pipe-flow" />
-                        <path id="pathN1toN3" d="M 284 130 L 316 130" stroke="#FFD100" stroke-opacity="0.6" stroke-width="2.2" fill="none" class="pipe-flow" />
-                        <path id="pathN3toN2" d="M 440 130 L 472 130" stroke="#FFD100" stroke-opacity="0.6" stroke-width="2.2" fill="none" class="pipe-flow" />
-                        <path id="pathN2toN5" d="M 596 130 L 628 130" stroke="#FFD100" stroke-opacity="0.6" stroke-width="2.2" fill="none" class="pipe-flow" />
-                        <path id="pathN5toN4" d="M 752 130 L 776 130" stroke="#10b981" stroke-opacity="0.7" stroke-width="2.2" fill="none" class="pipe-flow" />
-                        <path id="pathN4toOut" d="M 888 130 L 916 130" stroke="#10b981" stroke-opacity="0.8" stroke-width="2.2" fill="none" class="pipe-flow" />
-
-                        <!-- SMT ROLLBACK ARC (vm-node5 -> vm-node2) -->
-                        <path id="pathRollback" d="M 690 88 Q 612 52 534 88" stroke="#ef4444" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 4" fill="none" />
-                        <text id="svgRollbackLabel" x="612" y="64" text-anchor="middle" fill="#ef4444" opacity="0.35" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">
-                            &Phi;=0 ROLLBACK (-&infin;)
-                        </text>
-
-                        <!-- EGRESS BLOCK PROBE ARC (vm-node2 -> eBPF Shield at x=135) -->
-                        <path id="pathEgressProbe" d="M 534 88 Q 330 35 139 58" stroke="#f97316" stroke-opacity="0.2" stroke-width="1.8" stroke-dasharray="3 4" fill="none" />
-
-                        <!-- PLANE 1 NODES -->
-                        <!-- vm-node1 -->
-                        <g class="svg-node" onclick="inspectNode('vm-node1')">
-                            <rect x="160" y="90" width="124" height="80" rx="10" fill="#12141c" stroke="#FFD100" stroke-opacity="0.75" stroke-width="1.5" />
-                            <circle cx="272" cy="103" r="3.5" fill="#34d399" />
-                            <text x="172" y="107" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node1</text>
-                            <text x="172" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">eBPF Exit-Gate</text>
-                            <text x="172" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">Ring-0 Quarantine</text>
-                            <text id="svgIpNode1" x="172" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
-                        </g>
-
-                        <!-- vm-node3 -->
-                        <g class="svg-node" onclick="inspectNode('vm-node3')">
-                            <rect x="316" y="90" width="124" height="80" rx="10" fill="#12141c" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
-                            <circle cx="428" cy="103" r="3.5" fill="#34d399" />
-                            <text x="328" y="107" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node3</text>
-                            <text x="328" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Merkle + DP RAG</text>
-                            <text x="328" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">LUKS2 &bull; TPM 2.0</text>
-                            <text id="svgIpNode3" x="328" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
-                        </g>
-
-                        <!-- vm-node2 -->
-                        <g class="svg-node" onclick="inspectNode('vm-node2')">
-                            <rect x="472" y="90" width="124" height="80" rx="10" fill="#12141c" stroke="#a855f7" stroke-opacity="0.75" stroke-width="1.5" />
-                            <circle cx="584" cy="103" r="3.5" fill="#34d399" />
-                            <text x="484" y="107" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node2</text>
-                            <text x="484" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">AICore (vLLM)</text>
-                            <text x="484" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">Ring-3 KV-Cache</text>
-                            <text id="svgIpNode2" x="484" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
-                        </g>
-
-                        <!-- vm-node5 -->
-                        <g class="svg-node" onclick="inspectNode('vm-node5')">
-                            <rect id="svgNode5Rect" x="628" y="90" width="124" height="80" rx="10" fill="#12141c" stroke="#FFD100" stroke-opacity="0.9" stroke-width="1.8" />
-                            <circle cx="740" cy="103" r="3.5" fill="#FFD100" />
-                            <text x="640" y="107" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node5</text>
-                            <text x="640" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Z3 SMT Gate</text>
-                            <text x="640" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">L&#x0302; = L + log &Phi;</text>
-                            <text id="svgIpNode5" x="640" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
-                        </g>
-
-                        <!-- vm-node4 -->
-                        <g class="svg-node" onclick="inspectNode('vm-node4')">
-                            <rect x="776" y="90" width="112" height="80" rx="10" fill="#12141c" stroke="#10b981" stroke-opacity="0.75" stroke-width="1.5" />
-                            <circle cx="876" cy="103" r="3.5" fill="#34d399" />
-                            <text x="788" y="107" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node4</text>
-                            <text x="788" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">SIEM AU-2</text>
-                            <text x="788" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">SHA-384 Vault</text>
-                            <text id="svgIpNode4" x="788" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
-                        </g>
-
-                        <!-- VERTICAL COUPLING PIPES (Plane 1 <-> Plane 2) -->
-                        <path id="pathP1P2Rag" d="M 378 170 L 378 242" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" fill="none" class="pipe-flow" />
-                        <path id="pathP1P2Llm" d="M 534 170 L 534 242" stroke="#c084fc" stroke-opacity="0.55" stroke-width="2" fill="none" class="pipe-flow" />
-                        <path id="pathP1P2Smt" d="M 690 170 L 690 242" stroke="#FFD100" stroke-opacity="0.55" stroke-width="2" fill="none" class="pipe-flow" />
-
-                        <!-- PLANE 2 BOUNDARY BOX (Pelican 1650 K4 RDMA Research Cluster) -->
-                        <rect x="135" y="242" width="765" height="162" rx="14" fill="url(#plane2Grad)" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5" />
-                        <text x="152" y="264" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
-                            PLANE 2 // PELICAN 1650 TACTICAL AI CYBERDECK &bull; 4&times; M5 ULTRA K4 THUNDERBOLT 5 RDMA MESH (384 GB / 4.8 TB/s)
-                        </text>
-                        <text id="svgPlane2Subnet" x="884" y="264" text-anchor="end" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="10">
-                            VLAN 20: [REDACTED]
-                        </text>
-
-                        <!-- RESEARCH-HEAD (Control Head, excluded from sharding) -->
-                        <g class="svg-node" onclick="inspectNode('RESEARCH-HEAD')">
-                            <rect x="156" y="286" width="168" height="96" rx="10" fill="#101521" stroke="#FFD100" stroke-opacity="0.6" stroke-width="1.4" />
-                            <text x="168" y="305" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">RESEARCH-HEAD</text>
-                            <text x="168" y="321" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="600">Mac Studio M5 Max (36 GB)</text>
-                            <text x="168" y="337" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="8.8">exo / mlx.launch &bull; Z3/CVC5</text>
-                            <text x="168" y="352" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="8.8">DuckDB Vault &bull; MCP Server</text>
-                            <text id="svgIpHead" x="168" y="369" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
-                        </g>
-
-                        <!-- Control link HEAD -> K4 Pool -->
-                        <path id="pathHeadToK4" d="M 324 334 L 404 334" stroke="#FFD100" stroke-opacity="0.55" stroke-width="1.8" fill="none" class="pipe-flow" />
-                        <text x="364" y="326" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">10GbE MTU9000</text>
-
-                        <!-- K4 FULL-MESH 6-CABLE THUNDERBOLT 5 RDMA LINKS (LINK-A through LINK-F) -->
-                        <!-- Top Horizontal LINK-A: R1(470,305) <-> R2(690,305) -->
-                        <path id="rdmaA" d="M 526 305 L 656 305" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" fill="none" class="rdma-flow" />
-                        <!-- Bottom Horizontal LINK-B: R3(470,365) <-> R4(690,365) -->
-                        <path id="rdmaB" d="M 526 365 L 656 365" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" fill="none" class="rdma-flow" />
-                        <!-- Left Vertical LINK-C: R1(465,326) <-> R3(465,344) -->
-                        <path id="rdmaC" d="M 465 326 L 465 344" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" fill="none" class="rdma-flow" />
-                        <!-- Right Vertical LINK-D: R2(717,326) <-> R4(717,344) -->
-                        <path id="rdmaD" d="M 717 326 L 717 344" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" fill="none" class="rdma-flow" />
-                        <!-- Cross-Diagonal LINK-E: R1(526,318) <-> R4(656,352) -->
-                        <path id="rdmaE" d="M 526 318 L 656 352" stroke="#FFD100" stroke-opacity="0.6" stroke-width="1.8" fill="none" class="rdma-flow" />
-                        <!-- Cross-Diagonal LINK-F: R2(656,318) <-> R3(526,352) -->
-                        <path id="rdmaF" d="M 656 318 L 526 352" stroke="#FFD100" stroke-opacity="0.6" stroke-width="1.8" fill="none" class="rdma-flow" />
-
-                        <text x="591" y="297" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="8">6-CABLE K4 TB5 RDMA (&lt;10 &mu;s)</text>
-
-                        <!-- RESEARCH-01..04 Nodes -->
-                        <g class="svg-node" onclick="inspectNode('RESEARCH-01')">
-                            <rect x="404" y="284" width="122" height="42" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="1.3" />
-                            <text x="414" y="301" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-01</text>
-                            <text x="414" y="316" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2">Llama-3.3 70B &bull; 96GB</text>
-                        </g>
-                        <g class="svg-node" onclick="inspectNode('RESEARCH-02')">
-                            <rect x="656" y="284" width="122" height="42" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="1.3" />
-                            <text x="666" y="301" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-02</text>
-                            <text x="666" y="316" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2">Qwen2.5-Coder &bull; SMT</text>
-                        </g>
-                        <g class="svg-node" onclick="inspectNode('RESEARCH-03')">
-                            <rect x="404" y="344" width="122" height="42" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="1.3" />
-                            <text x="414" y="361" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-03</text>
-                            <text x="414" y="376" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2">Qdrant Vector &bull; 96GB</text>
-                        </g>
-                        <g class="svg-node" onclick="inspectNode('RESEARCH-04')">
-                            <rect x="656" y="344" width="122" height="42" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="1.3" />
-                            <text x="666" y="361" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-04</text>
-                            <text x="666" y="376" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2">Neo4j GraphRAG &bull; 96GB</text>
-                        </g>
-
-                        <!-- Power / Off-Grid Badge on Right of Plane 2 -->
-                        <rect x="794" y="294" width="90" height="82" rx="8" fill="#0b1312" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.2" />
-                        <text x="839" y="314" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">OFF-GRID</text>
-                        <text x="839" y="330" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.5">BLUETTI</text>
-                        <text x="839" y="344" text-anchor="middle" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="8">512 Wh</text>
-                        <text x="839" y="360" text-anchor="middle" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="8">Pelican 1650</text>
-
-                        <!-- ANIMATED PACKETS LAYER (driven by requestAnimationFrame) -->
-                        <g id="animatedPacketsLayer"></g>
-
-                        <!-- LIVE STATUS CALLOUT BADGE INSIDE SVG -->
+                        <!-- DEDICATED TOP ALERT LANE (y=6..30, completely clear of Plane 1) -->
                         <g id="svgAlertCallout" opacity="0">
-                            <rect id="svgAlertBg" x="345" y="4" width="350" height="22" rx="6" fill="#450a0a" stroke="#ef4444" stroke-width="1.2" />
-                            <text id="svgAlertText" x="520" y="19" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">
+                            <rect id="svgAlertBg" x="230" y="6" width="580" height="24" rx="6" fill="#450a0a" stroke="#ef4444" stroke-width="1.2" />
+                            <text id="svgAlertText" x="520" y="22" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">
                                 Z3 SMT INTERCEPT: &Phi;=0 (UNSAT) &mdash; LOGIT PRUNED (-&infin;)
                             </text>
                         </g>
+
+                        <!-- PLANE 1 BOUNDARY BOX -->
+                        <rect x="135" y="42" width="765" height="206" rx="14" fill="url(#plane1Grad)" stroke="#FFD100" stroke-opacity="0.4" stroke-width="1.5" />
+                        <text x="152" y="65" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                            PLANE 1 // SOVEREIGN LINUX ENCLAVE (fips=1, ZERO EGRESS)
+                        </text>
+                        <text id="svgPlane1Subnet" x="884" y="65" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">
+                            SUBNET: [REDACTED]
+                        </text>
+
+                        <!-- PLANE 2 BOUNDARY BOX (Pelican 1650 K4 RDMA Research Cluster) -->
+                        <rect x="135" y="276" width="765" height="176" rx="14" fill="url(#plane2Grad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
+                        <text x="152" y="299" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                            PLANE 2 // PELICAN 1650 CYBERDECK &bull; 4&times; M5 ULTRA K4 RDMA (384 GB)
+                        </text>
+                        <text id="svgPlane2Subnet" x="884" y="299" text-anchor="end" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">
+                            VLAN 20: [REDACTED]
+                        </text>
+
+                        <!-- eBPF RING-0 QUARANTINE SHIELD (Vertical Barrier on Left Edge of Plane 1) -->
+                        <line x1="135" y1="52" x2="135" y2="238" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4" class="shield-pulse" />
+
+                        <!-- ALL CONNECTOR PIPES (Layer 1: behind packets & node cards) -->
+                        <path id="pathIngress" d="M 122 166 L 160 166" stroke="#94a3b8" stroke-width="2" fill="none" class="pipe-flow" />
+                        <path id="pathN1toN3" d="M 284 166 L 316 166" stroke="#FFD100" stroke-opacity="0.65" stroke-width="2.2" fill="none" class="pipe-flow" />
+                        <path id="pathN3toN2" d="M 440 166 L 472 166" stroke="#FFD100" stroke-opacity="0.65" stroke-width="2.2" fill="none" class="pipe-flow" />
+                        <path id="pathN2toN5" d="M 596 166 L 628 166" stroke="#FFD100" stroke-opacity="0.65" stroke-width="2.2" fill="none" class="pipe-flow" />
+                        <path id="pathN5toN4" d="M 752 166 L 776 166" stroke="#10b981" stroke-opacity="0.75" stroke-width="2.2" fill="none" class="pipe-flow" />
+                        <path id="pathN4toOut" d="M 888 166 L 916 166" stroke="#10b981" stroke-opacity="0.85" stroke-width="2.2" fill="none" class="pipe-flow" />
+
+                        <!-- SMT ROLLBACK ARC (vm-node5 -> vm-node2, stays cleanly below Plane 1 title) -->
+                        <path id="pathRollback" d="M 690 124 Q 612 88 534 124" stroke="#ef4444" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+
+                        <!-- EGRESS BLOCK PROBE ARC (vm-node2 -> eBPF Shield at x=138, y=94) -->
+                        <path id="pathEgressProbe" d="M 534 124 Q 330 78 139 94" stroke="#f97316" stroke-opacity="0.28" stroke-width="1.8" stroke-dasharray="3 4" fill="none" />
+
+                        <!-- VERTICAL COUPLING PIPES (Plane 1 <-> Plane 2) -->
+                        <path id="pathP1P2Rag" d="M 378 208 L 378 276" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2" fill="none" class="pipe-flow" />
+                        <path id="pathP1P2Llm" d="M 534 208 L 534 276" stroke="#c084fc" stroke-opacity="0.6" stroke-width="2" fill="none" class="pipe-flow" />
+                        <path id="pathP1P2Smt" d="M 690 208 L 690 276" stroke="#FFD100" stroke-opacity="0.6" stroke-width="2" fill="none" class="pipe-flow" />
+
+                        <!-- Control link HEAD -> K4 Pool -->
+                        <path id="pathHeadToK4" d="M 318 376 L 396 376" stroke="#FFD100" stroke-opacity="0.6" stroke-width="2" fill="none" class="pipe-flow" />
+
+                        <!-- K4 FULL-MESH 6-CABLE THUNDERBOLT 5 RDMA LINKS (LINK-A through LINK-F) -->
+                        <path id="rdmaA" d="M 518 346 L 664 346" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="2" fill="none" class="rdma-flow" />
+                        <path id="rdmaB" d="M 518 408 L 664 408" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="2" fill="none" class="rdma-flow" />
+                        <path id="rdmaC" d="M 457 368 L 457 386" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="2" fill="none" class="rdma-flow" />
+                        <path id="rdmaD" d="M 725 368 L 725 386" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="2" fill="none" class="rdma-flow" />
+                        <path id="rdmaE" d="M 518 358 L 664 396" stroke="#FFD100" stroke-opacity="0.65" stroke-width="1.8" fill="none" class="rdma-flow" />
+                        <path id="rdmaF" d="M 664 358 L 518 396" stroke="#FFD100" stroke-opacity="0.65" stroke-width="1.8" fill="none" class="rdma-flow" />
+
+                        <!-- ANIMATED PACKETS LAYER (Layer 2: above pipes, BEHIND node cards & text pills so dots never obscure text!) -->
+                        <g id="animatedPacketsLayer"></g>
+
+                        <!-- FLOATING PIPE LABEL PILLS (Layer 3: dark opaque backdrops guarantee 100% crisp text) -->
+                        <g id="svgRollbackLabel" opacity="0.75">
+                            <rect x="546" y="79" width="132" height="17" rx="4" fill="#14090a" stroke="#ef4444" stroke-opacity="0.45" stroke-width="1" />
+                            <text x="612" y="91" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700">
+                                &Phi;=0 ROLLBACK (-&infin;)
+                            </text>
+                        </g>
+
+                        <g>
+                            <rect x="323" y="349" width="68" height="17" rx="4" fill="#090d14" stroke="#334155" stroke-width="0.9" />
+                            <text x="357" y="361" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600">10GbE 9K</text>
+                        </g>
+
+                        <g>
+                            <rect x="525" y="314" width="132" height="17" rx="4" fill="#09131c" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="0.9" />
+                            <text x="591" y="326" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">K4 TB5 RDMA (&lt;10 &mu;s)</text>
+                        </g>
+
+                        <!-- OUTER EDGE BOXES (Layer 3) -->
+                        <rect x="16" y="68" width="106" height="52" rx="8" fill="#1f0a0a" stroke="#ef4444" stroke-opacity="0.75" stroke-width="1.2" />
+                        <text x="69" y="89" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">EXTERNAL NET</text>
+                        <text x="69" y="106" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">0% EGRESS</text>
+
+                        <rect x="16" y="138" width="106" height="56" rx="10" fill="#0f1013" stroke="#64748b" stroke-width="1.3" />
+                        <text x="69" y="161" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">QUERY INGRESS</text>
+                        <text x="69" y="178" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.8">mTLS 1.3 / Loop</text>
+
+                        <rect id="svgOutputBox" x="916" y="138" width="110" height="56" rx="10" fill="#0d1b14" stroke="#10b981" stroke-width="1.5" />
+                        <text id="svgOutputTitle" x="971" y="161" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">VERIFIED OUT</text>
+                        <text id="svgOutputSub" x="971" y="178" text-anchor="middle" fill="#d1fae5" font-family="JetBrains Mono, monospace" font-size="9">&Phi;=1 &bull; SHA-384</text>
+
+                        <!-- PLANE 1 NODES (Layer 3: always above animated dots) -->
+                        <g class="svg-node" onclick="inspectNode('vm-node1')">
+                            <rect x="160" y="124" width="124" height="84" rx="10" fill="#12141c" stroke="#FFD100" stroke-opacity="0.8" stroke-width="1.5" />
+                            <circle cx="272" cy="138" r="3.5" fill="#34d399" />
+                            <text x="172" y="142" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node1</text>
+                            <text x="172" y="160" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">eBPF Exit-Gate</text>
+                            <text x="172" y="176" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9">Ring-0 Quarantine</text>
+                            <text id="svgIpNode1" x="172" y="194" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8.8">[REDACTED]</text>
+                        </g>
+
+                        <g class="svg-node" onclick="inspectNode('vm-node3')">
+                            <rect x="316" y="124" width="124" height="84" rx="10" fill="#12141c" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.5" />
+                            <circle cx="428" cy="138" r="3.5" fill="#34d399" />
+                            <text x="328" y="142" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node3</text>
+                            <text x="328" y="160" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Merkle + DP RAG</text>
+                            <text x="328" y="176" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9">LUKS2 &bull; TPM 2.0</text>
+                            <text id="svgIpNode3" x="328" y="194" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8.8">[REDACTED]</text>
+                        </g>
+
+                        <g class="svg-node" onclick="inspectNode('vm-node2')">
+                            <rect x="472" y="124" width="124" height="84" rx="10" fill="#12141c" stroke="#a855f7" stroke-opacity="0.8" stroke-width="1.5" />
+                            <circle cx="584" cy="138" r="3.5" fill="#34d399" />
+                            <text x="484" y="142" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node2</text>
+                            <text x="484" y="160" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">AICore (vLLM)</text>
+                            <text x="484" y="176" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9">Ring-3 KV-Cache</text>
+                            <text id="svgIpNode2" x="484" y="194" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8.8">[REDACTED]</text>
+                        </g>
+
+                        <g class="svg-node" onclick="inspectNode('vm-node5')">
+                            <rect id="svgNode5Rect" x="628" y="124" width="124" height="84" rx="10" fill="#12141c" stroke="#FFD100" stroke-opacity="0.95" stroke-width="1.8" />
+                            <circle cx="740" cy="138" r="3.5" fill="#FFD100" />
+                            <text x="640" y="142" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node5</text>
+                            <text x="640" y="160" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Z3 SMT Gate</text>
+                            <text x="640" y="176" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9">L_hat = L + log &Phi;</text>
+                            <text id="svgIpNode5" x="640" y="194" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8.8">[REDACTED]</text>
+                        </g>
+
+                        <g class="svg-node" onclick="inspectNode('vm-node4')">
+                            <rect x="776" y="124" width="112" height="84" rx="10" fill="#12141c" stroke="#10b981" stroke-opacity="0.8" stroke-width="1.5" />
+                            <circle cx="876" cy="138" r="3.5" fill="#34d399" />
+                            <text x="788" y="142" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node4</text>
+                            <text x="788" y="160" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">SIEM AU-2</text>
+                            <text x="788" y="176" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9">SHA-384 Vault</text>
+                            <text id="svgIpNode4" x="788" y="194" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8.8">[REDACTED]</text>
+                        </g>
+
+                        <!-- PLANE 2 NODES (Layer 3) -->
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-HEAD')">
+                            <rect x="152" y="324" width="166" height="104" rx="10" fill="#101521" stroke="#FFD100" stroke-opacity="0.65" stroke-width="1.4" />
+                            <text x="164" y="344" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">RESEARCH-HEAD</text>
+                            <text x="164" y="361" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="600">Mac Studio M5 Max (36 GB)</text>
+                            <text x="164" y="378" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.8">exo / mlx.launch &bull; Z3/CVC5</text>
+                            <text x="164" y="394" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.8">DuckDB Vault &bull; MCP Server</text>
+                            <text id="svgIpHead" x="164" y="413" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8.8">[REDACTED]</text>
+                        </g>
+
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-01')">
+                            <rect x="396" y="324" width="122" height="44" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="1.4" />
+                            <text x="406" y="342" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-01</text>
+                            <text x="406" y="357" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.2">Llama-3.3 70B &bull; 96GB</text>
+                        </g>
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-02')">
+                            <rect x="664" y="324" width="122" height="44" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="1.4" />
+                            <text x="674" y="342" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-02</text>
+                            <text x="674" y="357" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.2">Qwen2.5-Coder &bull; SMT</text>
+                        </g>
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-03')">
+                            <rect x="396" y="386" width="122" height="44" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="1.4" />
+                            <text x="406" y="404" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-03</text>
+                            <text x="406" y="419" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.2">Qdrant Vector &bull; 96GB</text>
+                        </g>
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-04')">
+                            <rect x="664" y="386" width="122" height="44" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="1.4" />
+                            <text x="674" y="404" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-04</text>
+                            <text x="674" y="419" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.2">Neo4j GraphRAG &bull; 96GB</text>
+                        </g>
+
+                        <!-- Power / Off-Grid Badge on Right of Plane 2 -->
+                        <rect x="800" y="330" width="88" height="94" rx="8" fill="#0b1312" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.3" />
+                        <text x="844" y="352" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">OFF-GRID</text>
+                        <text x="844" y="370" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="9">BLUETTI</text>
+                        <text x="844" y="386" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.5">512 Wh</text>
+                        <text x="844" y="406" text-anchor="middle" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">Pelican 1650</text>
                     </svg>
                 </div>
             </div>
@@ -691,8 +691,8 @@
             });
 
             const ipMap = {
-                svgPlane1Subnet: profile.showNodeIPs ? 'SUBNET: 10.0.10.0/24' : 'SUBNET: [REDACTED — SIGN IN]',
-                svgPlane2Subnet: profile.showNodeIPs ? 'VLAN 20: 10.10.20.0/24' : 'VLAN 20: [REDACTED — SIGN IN]',
+                svgPlane1Subnet: profile.showNodeIPs ? 'SUBNET: 10.0.10.0/24' : 'SUBNET: [REDACTED]',
+                svgPlane2Subnet: profile.showNodeIPs ? 'VLAN 20: 10.10.20.0/24' : 'VLAN 20: [REDACTED]',
                 svgIpNode1: profile.showNodeIPs ? '10.0.10.129' : '[REDACTED]',
                 svgIpNode2: profile.showNodeIPs ? '10.0.10.130' : '[REDACTED]',
                 svgIpNode3: profile.showNodeIPs ? '10.0.10.131' : '[REDACTED]',
@@ -827,8 +827,8 @@
                 outSub.textContent = '4 RANKS • <10 μs';
             } else {
                 alertGroup.setAttribute('opacity', '0');
-                rollbackPath.setAttribute('stroke-opacity', '0.25');
-                rollbackLbl.setAttribute('opacity', '0.35');
+                rollbackPath.setAttribute('stroke-opacity', '0.35');
+                rollbackLbl.setAttribute('opacity', '0.75');
                 node5Rect.setAttribute('stroke', '#FFD100');
                 outBox.setAttribute('stroke', '#10b981');
                 outBox.setAttribute('fill', '#0d1b14');
