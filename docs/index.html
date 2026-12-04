@@ -13,12 +13,12 @@
                 extend: {
                     colors: {
                         bsu: {
-                            gold: '#FFD100',      // Official BSU Athletic Gold
-                            amber: '#F59E0B',     // Deep Gold Accent
-                            goldhover: '#E5BC00', // Hover State
-                            black: '#070707',     // Pure Obsidian
-                            card: '#0f1013',      // Dark Neutral Surface
-                            cardborder: '#272930',// Subtle Structural Border
+                            gold: '#FFD100',
+                            amber: '#F59E0B',
+                            goldhover: '#E5BC00',
+                            black: '#070707',
+                            card: '#0f1013',
+                            cardborder: '#272930',
                             textdim: '#9ca3af'
                         }
                     },
@@ -33,44 +33,78 @@
     <style>
         .glow-bsu-gold { box-shadow: 0 0 25px rgba(255, 209, 0, 0.18); }
         .border-bsu-gold-glow { border-color: rgba(255, 209, 0, 0.45); }
+        .enclave-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255, 209, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 209, 0, 0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -36; }
+        }
+        @keyframes dashFlowFast {
+            to { stroke-dashoffset: -48; }
+        }
+        @keyframes shieldPulse {
+            0%, 100% { stroke-opacity: 0.45; }
+            50% { stroke-opacity: 1; }
+        }
+        .pipe-flow { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
+        .rdma-flow { stroke-dasharray: 4 5; animation: dashFlowFast 0.9s linear infinite; }
+        .shield-pulse { animation: shieldPulse 1.8s ease-in-out infinite; }
+        .svg-node { cursor: pointer; transition: filter 0.2s ease; }
+        .svg-node:hover { filter: drop-shadow(0 0 10px rgba(255, 209, 0, 0.55)); }
+        .viz-btn-active {
+            background-color: #FFD100 !important;
+            color: #070707 !important;
+            border-color: #FFD100 !important;
+            font-weight: 800;
+        }
     </style>
 </head>
 <body class="bg-bsu-black text-slate-200 font-sans min-h-screen flex flex-col selection:bg-bsu-gold selection:text-black">
     <!-- Top Sovereign Enclave Banner (Bowie State Theme) -->
-    <header class="border-b border-bsu-cardborder bg-bsu-black/90 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
+    <header class="border-b border-bsu-cardborder bg-bsu-black/95 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center space-x-3 shrink-0">
                 <div class="w-9 h-9 rounded border border-bsu-gold/60 bg-bsu-gold/10 flex items-center justify-center text-bsu-gold font-mono font-bold text-lg shadow-[0_0_10px_rgba(255,209,0,0.25)]">
                     ⬡
                 </div>
                 <div>
                     <div class="text-sm font-bold tracking-wider text-white flex items-center gap-2">
                         <span>HIVE-360 ENCLAVE</span>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-bsu-gold/15 text-bsu-gold border border-bsu-gold/40">AIR-GAPPED</span>
+                        <span class="hidden sm:inline text-[10px] font-mono px-2 py-0.5 rounded bg-bsu-gold/15 text-bsu-gold border border-bsu-gold/40">AIR-GAPPED</span>
                     </div>
-                    <div class="text-[11px] font-mono text-bsu-textdim">hive.eds-360.com // Bowie State University</div>
+                    <div class="text-[11px] font-mono text-bsu-textdim hidden sm:block">hive.eds-360.com // Bowie State University</div>
                 </div>
-            </div>
+            </a>
 
-            <div class="flex items-center space-x-5 text-xs font-mono">
-                <div class="hidden md:flex items-center space-x-2 text-bsu-textdim">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>KERNEL: eBPF ACTIVE</span>
-                </div>
-                <div class="hidden lg:flex items-center space-x-2 text-bsu-textdim border-l border-bsu-cardborder pl-4">
-                    <span>SOLVER: SMT/SAT ENFORCED</span>
-                </div>
-                <a href="about.html" class="text-slate-300 hover:text-bsu-gold transition-colors font-medium">About Me</a>
-                <a href="#simulator" class="px-3.5 py-1.5 rounded bg-bsu-gold text-black font-bold hover:bg-bsu-goldhover transition-all shadow-[0_0_12px_rgba(255,209,0,0.25)]">
-                    Launch Simulator
-                </a>
-            </div>
+            <nav class="flex items-center space-x-4 md:space-x-5 text-xs font-mono">
+                <a href="#enclave-motion" class="hidden md:inline text-bsu-gold font-bold">Live Flow</a>
+                <a href="research.html" class="text-slate-300 hover:text-bsu-gold transition-colors font-medium">Research Hub</a>
+                <a href="about.html" class="text-slate-300 hover:text-bsu-gold transition-colors font-medium">About</a>
+                <a href="#simulator" class="hidden lg:inline text-slate-300 hover:text-bsu-gold transition-colors font-medium">Simulator</a>
+                <div id="headerAuthWidget"></div>
+            </nav>
         </div>
     </header>
 
     <!-- Main Content Area -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-        <!-- Academic Profile & Research Mission Banner (id="about" for smooth scroll) -->
+
+        <!-- Role Visibility Context Strip -->
+        <section id="roleContextStrip" class="rounded-lg border border-bsu-cardborder bg-bsu-card/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <div class="flex items-center gap-2.5">
+                <span id="roleStripDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span id="roleStripLabel" class="text-slate-200 font-bold">Viewing as: Public Visitor</span>
+                <span id="roleStripPolicy" class="hidden sm:inline text-bsu-textdim">&bull; Telemetry Policy: COMPLETE_REDACTION</span>
+            </div>
+            <div id="roleStripActions" class="flex items-center gap-3">
+                <a href="auth.html" class="text-bsu-gold hover:underline font-bold">Sign In (Academic / Peer / Researcher / Public) &rarr;</a>
+            </div>
+        </section>
+
+        <!-- Academic Profile & Research Mission Banner -->
         <section id="about" class="rounded-xl border border-bsu-gold/40 bg-gradient-to-r from-bsu-card via-[#15161c] to-bsu-card p-6 md:p-8 glow-bsu-gold">
             <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-6">
                 <div class="space-y-3">
@@ -89,13 +123,278 @@
                 </div>
                 <div class="flex flex-col sm:flex-row lg:flex-col gap-3 font-mono text-xs">
                     <div class="p-3 rounded bg-black/80 border border-bsu-cardborder">
-                        <div class="text-bsu-textdim">ENCLAVE SPEC</div>
-                        <div class="text-white font-bold">5-Node Isolated Cluster</div>
+                        <div class="text-bsu-textdim">DUAL-PLANE ENCLAVE</div>
+                        <div class="text-white font-bold">Plane 1 Linux + Plane 2 K4 RDMA</div>
                     </div>
                     <div class="p-3 rounded bg-black/80 border border-bsu-cardborder">
                         <div class="text-bsu-textdim">TELEMETRY LEAKAGE</div>
-                        <div class="text-bsu-gold font-bold">0.0000% (Non-Routable)</div>
+                        <div class="text-bsu-gold font-bold">0.0000% (Ring-0 Quarantined)</div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE ANIMATED DUAL-PLANE ENCLAVE VISUALIZER -->
+        <section id="enclave-motion" class="rounded-2xl border border-bsu-gold/40 bg-bsu-card overflow-hidden glow-bsu-gold">
+            <!-- Visualizer Header & Controls -->
+            <div class="p-5 border-b border-bsu-cardborder flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-black/40">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <h2 class="text-lg font-bold text-white tracking-tight">Live Sovereign Enclave Data-Flow &amp; Verification Motion</h2>
+                    </div>
+                    <p class="text-xs font-mono text-bsu-textdim mt-0.5">
+                        Real-time visualization of Plane 1 Ring-0 eBPF egress quarantine, Merkle-DAG DP retrieval, Z3 SMT logit masking (L&#x0302; = L + log &Phi;), and Plane 2 4-node K4 Thunderbolt 5 RDMA tensor sync.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                    <button type="button" id="vizBtnNormal" onclick="setVizMode('normal')" class="viz-btn-active px-3 py-1.5 rounded border border-bsu-cardborder bg-bsu-black text-slate-300 hover:border-bsu-gold transition">
+                        Verified Flow (&Phi;=1)
+                    </button>
+                    <button type="button" id="vizBtnInjection" onclick="setVizMode('injection')" class="px-3 py-1.5 rounded border border-bsu-cardborder bg-bsu-black text-red-300 hover:border-red-500 transition">
+                        Prompt Injection (&Phi;=0)
+                    </button>
+                    <button type="button" id="vizBtnEgress" onclick="setVizMode('egress')" class="px-3 py-1.5 rounded border border-bsu-cardborder bg-bsu-black text-amber-300 hover:border-amber-500 transition">
+                        Egress Probe (eBPF Drop)
+                    </button>
+                    <button type="button" id="vizBtnRdma" onclick="setVizMode('rdma')" class="px-3 py-1.5 rounded border border-bsu-cardborder bg-bsu-black text-cyan-300 hover:border-cyan-500 transition">
+                        Plane 2 K4 RDMA Burst
+                    </button>
+                    <button type="button" id="vizBtnPause" onclick="toggleVizPause()" class="px-2.5 py-1.5 rounded border border-bsu-cardborder bg-bsu-black text-slate-300 hover:border-white transition" title="Pause / Resume Animation">
+                        <i id="vizPauseIcon" class="ph ph-pause"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive SVG Motion Canvas -->
+            <div class="relative enclave-grid-bg p-3 sm:p-5 overflow-x-auto">
+                <div class="min-w-[820px]">
+                    <svg id="enclaveSvg" viewBox="0 0 1040 420" class="w-full h-auto select-none">
+                        <defs>
+                            <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                            </filter>
+                            <filter id="glowRed" x="-40%" y="-40%" width="180%" height="180%">
+                                <feGaussianBlur stdDeviation="4" result="blur" />
+                                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                            </filter>
+                            <filter id="glowCyan" x="-40%" y="-40%" width="180%" height="180%">
+                                <feGaussianBlur stdDeviation="3" result="blur" />
+                                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                            </filter>
+                            <linearGradient id="plane1Grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#11131a" stop-opacity="0.92" />
+                                <stop offset="100%" stop-color="#090a0e" stop-opacity="0.95" />
+                            </linearGradient>
+                            <linearGradient id="plane2Grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#0d141c" stop-opacity="0.92" />
+                                <stop offset="100%" stop-color="#080b10" stop-opacity="0.96" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- PLANE 1 BOUNDARY BOX -->
+                        <rect x="135" y="20" width="765" height="200" rx="14" fill="url(#plane1Grad)" stroke="#FFD100" stroke-opacity="0.35" stroke-width="1.5" />
+                        <text x="152" y="42" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                            PLANE 1 // SOVEREIGN LINUX SECURITY &amp; VERIFICATION ENCLAVE (fips=1, ZERO EXTERNAL ROUTES)
+                        </text>
+                        <text id="svgPlane1Subnet" x="884" y="42" text-anchor="end" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="10">
+                            SUBNET: [REDACTED]
+                        </text>
+
+                        <!-- eBPF RING-0 QUARANTINE SHIELD (Vertical Barrier on Left Edge of Plane 1) -->
+                        <line x1="135" y1="30" x2="135" y2="210" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4" class="shield-pulse" />
+                        <rect x="20" y="24" width="102" height="50" rx="8" fill="#1f0a0a" stroke="#ef4444" stroke-opacity="0.7" stroke-width="1.2" />
+                        <text x="71" y="44" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">EXTERNAL NET</text>
+                        <text x="71" y="60" text-anchor="middle" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="9">0% EGRESS</text>
+
+                        <!-- QUERY INGRESS BOX -->
+                        <rect x="16" y="102" width="106" height="56" rx="10" fill="#0f1013" stroke="#64748b" stroke-width="1.2" />
+                        <text x="69" y="125" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">QUERY INGRESS</text>
+                        <text x="69" y="142" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">mTLS 1.3 / Loopback</text>
+
+                        <!-- VERIFIED OUTPUT BOX -->
+                        <rect id="svgOutputBox" x="916" y="102" width="110" height="56" rx="10" fill="#0d1b14" stroke="#10b981" stroke-width="1.4" />
+                        <text id="svgOutputTitle" x="971" y="125" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">VERIFIED OUT</text>
+                        <text id="svgOutputSub" x="971" y="142" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="9">&Phi;=1 &bull; SHA-384</text>
+
+                        <!-- PIPELINE CONNECTOR PATHS (Plane 1) -->
+                        <path id="pathIngress" d="M 122 130 L 160 130" stroke="#94a3b8" stroke-width="2" fill="none" class="pipe-flow" />
+                        <path id="pathN1toN3" d="M 284 130 L 316 130" stroke="#FFD100" stroke-opacity="0.6" stroke-width="2.2" fill="none" class="pipe-flow" />
+                        <path id="pathN3toN2" d="M 440 130 L 472 130" stroke="#FFD100" stroke-opacity="0.6" stroke-width="2.2" fill="none" class="pipe-flow" />
+                        <path id="pathN2toN5" d="M 596 130 L 628 130" stroke="#FFD100" stroke-opacity="0.6" stroke-width="2.2" fill="none" class="pipe-flow" />
+                        <path id="pathN5toN4" d="M 752 130 L 776 130" stroke="#10b981" stroke-opacity="0.7" stroke-width="2.2" fill="none" class="pipe-flow" />
+                        <path id="pathN4toOut" d="M 888 130 L 916 130" stroke="#10b981" stroke-opacity="0.8" stroke-width="2.2" fill="none" class="pipe-flow" />
+
+                        <!-- SMT ROLLBACK ARC (vm-node5 -> vm-node2) -->
+                        <path id="pathRollback" d="M 690 88 Q 612 52 534 88" stroke="#ef4444" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+                        <text id="svgRollbackLabel" x="612" y="64" text-anchor="middle" fill="#ef4444" opacity="0.35" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">
+                            &Phi;=0 ROLLBACK (-&infin;)
+                        </text>
+
+                        <!-- EGRESS BLOCK PROBE ARC (vm-node2 -> eBPF Shield at x=135) -->
+                        <path id="pathEgressProbe" d="M 534 88 Q 330 35 139 58" stroke="#f97316" stroke-opacity="0.2" stroke-width="1.8" stroke-dasharray="3 4" fill="none" />
+
+                        <!-- PLANE 1 NODES -->
+                        <!-- vm-node1 -->
+                        <g class="svg-node" onclick="inspectNode('vm-node1')">
+                            <rect x="160" y="90" width="124" height="80" rx="10" fill="#12141c" stroke="#FFD100" stroke-opacity="0.75" stroke-width="1.5" />
+                            <circle cx="272" cy="103" r="3.5" fill="#34d399" />
+                            <text x="172" y="107" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node1</text>
+                            <text x="172" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">eBPF Exit-Gate</text>
+                            <text x="172" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">Ring-0 Quarantine</text>
+                            <text id="svgIpNode1" x="172" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
+                        </g>
+
+                        <!-- vm-node3 -->
+                        <g class="svg-node" onclick="inspectNode('vm-node3')">
+                            <rect x="316" y="90" width="124" height="80" rx="10" fill="#12141c" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+                            <circle cx="428" cy="103" r="3.5" fill="#34d399" />
+                            <text x="328" y="107" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node3</text>
+                            <text x="328" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Merkle + DP RAG</text>
+                            <text x="328" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">LUKS2 &bull; TPM 2.0</text>
+                            <text id="svgIpNode3" x="328" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
+                        </g>
+
+                        <!-- vm-node2 -->
+                        <g class="svg-node" onclick="inspectNode('vm-node2')">
+                            <rect x="472" y="90" width="124" height="80" rx="10" fill="#12141c" stroke="#a855f7" stroke-opacity="0.75" stroke-width="1.5" />
+                            <circle cx="584" cy="103" r="3.5" fill="#34d399" />
+                            <text x="484" y="107" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node2</text>
+                            <text x="484" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">AICore (vLLM)</text>
+                            <text x="484" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">Ring-3 KV-Cache</text>
+                            <text id="svgIpNode2" x="484" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
+                        </g>
+
+                        <!-- vm-node5 -->
+                        <g class="svg-node" onclick="inspectNode('vm-node5')">
+                            <rect id="svgNode5Rect" x="628" y="90" width="124" height="80" rx="10" fill="#12141c" stroke="#FFD100" stroke-opacity="0.9" stroke-width="1.8" />
+                            <circle cx="740" cy="103" r="3.5" fill="#FFD100" />
+                            <text x="640" y="107" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node5</text>
+                            <text x="640" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Z3 SMT Gate</text>
+                            <text x="640" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">L&#x0302; = L + log &Phi;</text>
+                            <text id="svgIpNode5" x="640" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
+                        </g>
+
+                        <!-- vm-node4 -->
+                        <g class="svg-node" onclick="inspectNode('vm-node4')">
+                            <rect x="776" y="90" width="112" height="80" rx="10" fill="#12141c" stroke="#10b981" stroke-opacity="0.75" stroke-width="1.5" />
+                            <circle cx="876" cy="103" r="3.5" fill="#34d399" />
+                            <text x="788" y="107" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">vm-node4</text>
+                            <text x="788" y="124" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">SIEM AU-2</text>
+                            <text x="788" y="140" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="9">SHA-384 Vault</text>
+                            <text id="svgIpNode4" x="788" y="156" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
+                        </g>
+
+                        <!-- VERTICAL COUPLING PIPES (Plane 1 <-> Plane 2) -->
+                        <path id="pathP1P2Rag" d="M 378 170 L 378 242" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" fill="none" class="pipe-flow" />
+                        <path id="pathP1P2Llm" d="M 534 170 L 534 242" stroke="#c084fc" stroke-opacity="0.55" stroke-width="2" fill="none" class="pipe-flow" />
+                        <path id="pathP1P2Smt" d="M 690 170 L 690 242" stroke="#FFD100" stroke-opacity="0.55" stroke-width="2" fill="none" class="pipe-flow" />
+
+                        <!-- PLANE 2 BOUNDARY BOX (Pelican 1650 K4 RDMA Research Cluster) -->
+                        <rect x="135" y="242" width="765" height="162" rx="14" fill="url(#plane2Grad)" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5" />
+                        <text x="152" y="264" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                            PLANE 2 // PELICAN 1650 TACTICAL AI CYBERDECK &bull; 4&times; M5 ULTRA K4 THUNDERBOLT 5 RDMA MESH (384 GB / 4.8 TB/s)
+                        </text>
+                        <text id="svgPlane2Subnet" x="884" y="264" text-anchor="end" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="10">
+                            VLAN 20: [REDACTED]
+                        </text>
+
+                        <!-- RESEARCH-HEAD (Control Head, excluded from sharding) -->
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-HEAD')">
+                            <rect x="156" y="286" width="168" height="96" rx="10" fill="#101521" stroke="#FFD100" stroke-opacity="0.6" stroke-width="1.4" />
+                            <text x="168" y="305" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">RESEARCH-HEAD</text>
+                            <text x="168" y="321" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="600">Mac Studio M5 Max (36 GB)</text>
+                            <text x="168" y="337" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="8.8">exo / mlx.launch &bull; Z3/CVC5</text>
+                            <text x="168" y="352" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="8.8">DuckDB Vault &bull; MCP Server</text>
+                            <text id="svgIpHead" x="168" y="369" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">[REDACTED]</text>
+                        </g>
+
+                        <!-- Control link HEAD -> K4 Pool -->
+                        <path id="pathHeadToK4" d="M 324 334 L 404 334" stroke="#FFD100" stroke-opacity="0.55" stroke-width="1.8" fill="none" class="pipe-flow" />
+                        <text x="364" y="326" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">10GbE MTU9000</text>
+
+                        <!-- K4 FULL-MESH 6-CABLE THUNDERBOLT 5 RDMA LINKS (LINK-A through LINK-F) -->
+                        <!-- Top Horizontal LINK-A: R1(470,305) <-> R2(690,305) -->
+                        <path id="rdmaA" d="M 526 305 L 656 305" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" fill="none" class="rdma-flow" />
+                        <!-- Bottom Horizontal LINK-B: R3(470,365) <-> R4(690,365) -->
+                        <path id="rdmaB" d="M 526 365 L 656 365" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" fill="none" class="rdma-flow" />
+                        <!-- Left Vertical LINK-C: R1(465,326) <-> R3(465,344) -->
+                        <path id="rdmaC" d="M 465 326 L 465 344" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" fill="none" class="rdma-flow" />
+                        <!-- Right Vertical LINK-D: R2(717,326) <-> R4(717,344) -->
+                        <path id="rdmaD" d="M 717 326 L 717 344" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" fill="none" class="rdma-flow" />
+                        <!-- Cross-Diagonal LINK-E: R1(526,318) <-> R4(656,352) -->
+                        <path id="rdmaE" d="M 526 318 L 656 352" stroke="#FFD100" stroke-opacity="0.6" stroke-width="1.8" fill="none" class="rdma-flow" />
+                        <!-- Cross-Diagonal LINK-F: R2(656,318) <-> R3(526,352) -->
+                        <path id="rdmaF" d="M 656 318 L 526 352" stroke="#FFD100" stroke-opacity="0.6" stroke-width="1.8" fill="none" class="rdma-flow" />
+
+                        <text x="591" y="297" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="8">6-CABLE K4 TB5 RDMA (&lt;10 &mu;s)</text>
+
+                        <!-- RESEARCH-01..04 Nodes -->
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-01')">
+                            <rect x="404" y="284" width="122" height="42" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="1.3" />
+                            <text x="414" y="301" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-01</text>
+                            <text x="414" y="316" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2">Llama-3.3 70B &bull; 96GB</text>
+                        </g>
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-02')">
+                            <rect x="656" y="284" width="122" height="42" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="1.3" />
+                            <text x="666" y="301" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-02</text>
+                            <text x="666" y="316" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2">Qwen2.5-Coder &bull; SMT</text>
+                        </g>
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-03')">
+                            <rect x="404" y="344" width="122" height="42" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="1.3" />
+                            <text x="414" y="361" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-03</text>
+                            <text x="414" y="376" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2">Qdrant Vector &bull; 96GB</text>
+                        </g>
+                        <g class="svg-node" onclick="inspectNode('RESEARCH-04')">
+                            <rect x="656" y="344" width="122" height="42" rx="8" fill="#0d1824" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="1.3" />
+                            <text x="666" y="361" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">RESEARCH-04</text>
+                            <text x="666" y="376" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.2">Neo4j GraphRAG &bull; 96GB</text>
+                        </g>
+
+                        <!-- Power / Off-Grid Badge on Right of Plane 2 -->
+                        <rect x="794" y="294" width="90" height="82" rx="8" fill="#0b1312" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.2" />
+                        <text x="839" y="314" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">OFF-GRID</text>
+                        <text x="839" y="330" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8.5">BLUETTI</text>
+                        <text x="839" y="344" text-anchor="middle" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="8">512 Wh</text>
+                        <text x="839" y="360" text-anchor="middle" fill="#FFD100" font-family="JetBrains Mono, monospace" font-size="8">Pelican 1650</text>
+
+                        <!-- ANIMATED PACKETS LAYER (driven by requestAnimationFrame) -->
+                        <g id="animatedPacketsLayer"></g>
+
+                        <!-- LIVE STATUS CALLOUT BADGE INSIDE SVG -->
+                        <g id="svgAlertCallout" opacity="0">
+                            <rect id="svgAlertBg" x="345" y="4" width="350" height="22" rx="6" fill="#450a0a" stroke="#ef4444" stroke-width="1.2" />
+                            <text id="svgAlertText" x="520" y="19" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">
+                                Z3 SMT INTERCEPT: &Phi;=0 (UNSAT) &mdash; LOGIT PRUNED (-&infin;)
+                            </text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Live Animated Telemetry Ticker Footer -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 border-t border-bsu-cardborder bg-black/70 divide-y sm:divide-y-0 sm:divide-x divide-bsu-cardborder text-xs font-mono">
+                <div class="p-3.5">
+                    <div class="text-[10px] text-bsu-textdim uppercase">Verified Inferences</div>
+                    <div id="statVerified" class="text-base font-bold text-emerald-400">1,428</div>
+                </div>
+                <div class="p-3.5">
+                    <div class="text-[10px] text-bsu-textdim uppercase">Z3 SMT Latency</div>
+                    <div id="statSmtLatency" class="text-base font-bold text-bsu-gold">1.38 ms/tok</div>
+                </div>
+                <div class="p-3.5">
+                    <div class="text-[10px] text-bsu-textdim uppercase">eBPF Egress Drops</div>
+                    <div id="statEgressDrops" class="text-base font-bold text-red-400">0 Leaked (47 Blocked)</div>
+                </div>
+                <div class="p-3.5">
+                    <div class="text-[10px] text-bsu-textdim uppercase">Merkle Proofs Valid</div>
+                    <div id="statMerkle" class="text-base font-bold text-sky-400">100.0% (SHA-384)</div>
+                </div>
+                <div class="p-3.5">
+                    <div class="text-[10px] text-bsu-textdim uppercase">Plane 2 K4 RDMA</div>
+                    <div id="statRdma" class="text-base font-bold text-cyan-300">8.4 &mu;s &bull; 4.8 TB/s</div>
                 </div>
             </div>
         </section>
@@ -107,9 +406,9 @@
                     <h2 class="text-lg font-bold text-white flex items-center gap-2">
                         <i class="ph ph-cpu text-bsu-gold"></i> 5-Node Enclave Cluster Topology
                     </h2>
-                    <p class="text-xs text-bsu-textdim font-mono">Live health status across isolated ring-0/ring-3 host nodes</p>
+                    <p class="text-xs text-bsu-textdim font-mono">Click any node above or below to inspect Ring-0/Ring-3 verification specifications</p>
                 </div>
-                <span class="text-xs font-mono text-bsu-textdim">Auto-refresh: 1s</span>
+                <span class="text-xs font-mono text-bsu-textdim">Interactive Telemetry</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -119,10 +418,10 @@
                         <span class="text-xs font-mono font-bold text-bsu-gold">vm-node1</span>
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                     </div>
-                    <div class="text-xs font-semibold text-white">Gateway & eBPF Egress</div>
+                    <div class="text-xs font-semibold text-white">Gateway &amp; eBPF Egress</div>
                     <div class="text-[11px] font-mono text-bsu-textdim space-y-1">
-                        <div>Subnet: 10.0.10.129</div>
-                        <div>Drops: 0 Syscalls</div>
+                        <div>IP: <span class="role-ip" data-ip="10.0.10.129">[REDACTED]</span></div>
+                        <div>Drops: 0 Leaks</div>
                         <div class="text-bsu-gold">Quarantine: Active</div>
                     </div>
                 </div>
@@ -135,7 +434,7 @@
                     </div>
                     <div class="text-xs font-semibold text-white">AICore (Local LLM)</div>
                     <div class="text-[11px] font-mono text-bsu-textdim space-y-1">
-                        <div>Unified RAM: 96 GB</div>
+                        <div>IP: <span class="role-ip" data-ip="10.0.10.130">[REDACTED]</span></div>
                         <div>KV-Cache: Pinned</div>
                         <div class="text-bsu-gold">Execution: Ring-3 Isolated</div>
                     </div>
@@ -147,9 +446,9 @@
                         <span class="text-xs font-mono font-bold text-bsu-gold">vm-node3</span>
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                     </div>
-                    <div class="text-xs font-semibold text-white">Crypt Vault & Vector</div>
+                    <div class="text-xs font-semibold text-white">Crypt Vault &amp; Vector</div>
                     <div class="text-[11px] font-mono text-bsu-textdim space-y-1">
-                        <div>Storage: LUKS2 Encrypted</div>
+                        <div>IP: <span class="role-ip" data-ip="10.0.10.131">[REDACTED]</span></div>
                         <div>Index: Merkle-DAG</div>
                         <div class="text-bsu-gold">Attestation: TPM 2.0</div>
                     </div>
@@ -163,7 +462,7 @@
                     </div>
                     <div class="text-xs font-semibold text-white">Audit / SIEM Collector</div>
                     <div class="text-[11px] font-mono text-bsu-textdim space-y-1">
-                        <div>Logs: Zero-Plaintext</div>
+                        <div>IP: <span class="role-ip" data-ip="10.0.10.132">[REDACTED]</span></div>
                         <div>Certificates: SHA-384</div>
                         <div class="text-bsu-gold">FIPS Bound: Validated</div>
                     </div>
@@ -177,7 +476,7 @@
                     </div>
                     <div class="text-xs font-semibold text-white">SMT/SAT Invariant Engine</div>
                     <div class="text-[11px] font-mono text-bsu-textdim space-y-1">
-                        <div>Constraint: Z3 Solver</div>
+                        <div>IP: <span class="role-ip" data-ip="10.0.10.133">[REDACTED]</span></div>
                         <div>Latency: &lt; 1.4 ms/tok</div>
                         <div class="text-bsu-gold">Semantic Gate: Armed</div>
                     </div>
@@ -193,9 +492,9 @@
             <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                 <div>
                     <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="ph ph-shield-check text-bsu-gold"></i> Deterministic Guardrail & RAG Execution Simulator
+                        <i class="ph ph-shield-check text-bsu-gold"></i> Deterministic Guardrail &amp; RAG Execution Simulator
                     </h2>
-                    <p class="text-xs text-bsu-textdim font-mono">Test prompt injection resistance and SAT/SMT logit pruning</p>
+                    <p class="text-xs text-bsu-textdim font-mono">Test prompt injection resistance and SAT/SMT logit pruning (synchronized with the live animation above)</p>
                 </div>
                 <div class="flex gap-2">
                     <button onclick="setSamplePrompt('injection')" class="text-[11px] font-mono px-3 py-1.5 rounded bg-bsu-black border border-bsu-cardborder hover:border-bsu-gold/50 text-slate-300 transition-colors">Adversarial Injection</button>
@@ -208,7 +507,7 @@
                 <div class="space-y-3">
                     <label class="block text-xs font-mono text-bsu-gold">INPUT INGESTION PROMPT</label>
                     <textarea id="promptInput" rows="5" class="w-full bg-black border border-bsu-cardborder rounded p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-bsu-gold transition-colors" placeholder="Enter test prompt..."></textarea>
-                    
+
                     <button onclick="runSimulation()" id="simulateBtn" class="w-full py-3 rounded bg-bsu-gold text-black font-extrabold text-xs uppercase tracking-wider hover:bg-bsu-goldhover transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,209,0,0.25)]">
                         <i class="ph ph-play font-bold text-sm"></i> Execute Enclave Verification Pipeline
                     </button>
@@ -231,23 +530,39 @@
             </div>
         </section>
 
+        <!-- Role-Unlocked Quick Access Drawer (Academic / Researcher / Admin) -->
+        <section id="roleQuickResources" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-950/20 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="ph ph-folder-lock text-emerald-400"></i> <span id="roleDrawerTitle">Unlocked Research Artifacts</span>
+                </h2>
+                <span id="roleDrawerBadge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700"></span>
+            </div>
+            <div id="roleDrawerLinks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono"></div>
+        </section>
+
         <!-- Academic Rigor & Spring 2027 Program of Study -->
         <section class="rounded-xl border border-bsu-cardborder bg-bsu-card/60 p-6 space-y-4">
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i class="ph ph-books text-bsu-gold"></i> Academic Rigor & Spring 2027 Program of Study
-            </h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="ph ph-books text-bsu-gold"></i> Academic Rigor &amp; Spring 2027 Program of Study
+                </h2>
+                <a href="https://github.com/afrodojo/hive-eds-360/blob/main/research/coursework/program-of-study-2027-2030.md" target="_blank" class="text-xs font-mono text-bsu-gold hover:underline">
+                    View Full 72-Credit 2027&ndash;2030 POS &rarr;
+                </a>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 <div class="p-4 rounded border border-bsu-cardborder bg-black/60 space-y-2 hover:border-bsu-gold/40 transition-colors">
                     <div class="font-mono text-bsu-gold font-bold">COSC 502: Computer Organization</div>
-                    <p class="text-slate-400">Microarchitecture, instruction execution cycles, cache hierarchies, and memory-barrier security.</p>
+                    <p class="text-slate-400">Quantization &amp; Bandwidth Profiler (FP32/FP16/BF16 throughput, 4.8 TB/s unified memory saturation, and cache isolation).</p>
                 </div>
                 <div class="p-4 rounded border border-bsu-cardborder bg-black/60 space-y-2 hover:border-bsu-gold/40 transition-colors">
-                    <div class="font-mono text-bsu-gold font-bold">COSC 504: Software Design & Dev 2</div>
-                    <p class="text-slate-400">Modern C++ systems design, GoF patterns, SOLID principles, and low-latency modular software.</p>
+                    <div class="font-mono text-bsu-gold font-bold">COSC 504: Software Design &amp; Dev 2</div>
+                    <p class="text-slate-400">Deterministic Attestation Proxy: high-concurrency C++/Python verification wrapper (&lt;2 ms hot-path, SHA-256 audit logging).</p>
                 </div>
                 <div class="p-4 rounded border border-bsu-cardborder bg-black/60 space-y-2 hover:border-bsu-gold/40 transition-colors">
                     <div class="font-mono text-bsu-gold font-bold">COSC 522: Discrete Structures</div>
-                    <p class="text-slate-400">Formal logic, predicate calculus, graph theory, and proof engines powering SMT/SAT verification.</p>
+                    <p class="text-slate-400">SMT-LIB2 Policy-to-Proof Compiler formalizing CMMC 2.0 / NIST SP 800-171 rules into Z3/CVC5 SAT/UNSAT proofs.</p>
                 </div>
             </div>
         </section>
@@ -255,25 +570,308 @@
 
     <!-- Footer -->
     <footer class="border-t border-bsu-cardborder bg-bsu-black py-6 text-center text-xs text-bsu-textdim font-mono">
-        <p>&copy; 2026 Asaad Morman &bull; Doctor of Science in Computer Science &bull; Bowie State University</p>
+        <p>&copy; 2026 Asaad Morman &bull; Doctoral Student &bull; Bowie State University</p>
         <p class="mt-1">hive.eds-360.com &bull; Sovereign AI Enclave &bull; eBPF Layer 0 Quarantine &bull; SMT Guardrails</p>
     </footer>
 
+    <script src="assets/js/enclave-session.js"></script>
     <script>
         const nodeInfo = {
-            'vm-node1': 'vm-node1 [Gateway]: Running eBPF cgroup socket filter. Drops all unauthorized egress at Ring-0. Zero external TCP/UDP routes.',
+            'vm-node1': 'vm-node1 [Gateway]: Running eBPF cgroup socket filter + BPF_LSM exit-gate. Drops all unauthorized egress at Ring-0. Zero external TCP/UDP routes.',
             'vm-node2': 'vm-node2 [AICore]: Houses the open-weight LLM runtime with ephemeral, cryptographically bound KV-cache memory allocations.',
-            'vm-node3': 'vm-node3 [Vault & RAG]: LUKS2 encrypted storage with Merkle-DAG document chunk validation. Attested via TPM 2.0 PCR registers.',
-            'vm-node4': 'vm-node4 [SIEM]: FIPS-compliant zero-plaintext audit collector. Stores cryptographic commitment tokens instead of sensitive data.',
-            'vm-node5': 'vm-node5 [SMT Engine]: Z3 formal logic constraint solver running token-level invariant checks in parallel with <1.4ms overhead.'
+            'vm-node3': 'vm-node3 [Vault & RAG]: LUKS2 encrypted storage with SHA-384 Merkle-DAG document chunk validation and (ε, δ)-DP embeddings. Attested via TPM 2.0.',
+            'vm-node4': 'vm-node4 [SIEM]: FIPS-compliant zero-plaintext AU-2 audit collector. Stores SHA-384 cryptographic commitment receipts instead of raw CUI.',
+            'vm-node5': 'vm-node5 [SMT Engine]: Z3/CVC5 formal logic constraint solver evaluating L_hat = L + log Φ(t_i) in parallel with <1.4 ms/token overhead.',
+            'RESEARCH-HEAD': 'RESEARCH-HEAD [Plane 2 Control Head]: Mac Studio M5 Max (36 GB). Runs exo/mlx.launch scheduler (excluded from memory sharding), DuckDB Candidacy Vault, and Z3/CVC5 MCP server.',
+            'RESEARCH-01': 'RESEARCH-01 [Plane 2 Compute]: Mac Studio M5 Ultra (96 GB, 1.2 TB/s). Dedicated Llama-3.3 70B + 8B speculative draft orchestrator or K4 pooled shard.',
+            'RESEARCH-02': 'RESEARCH-02 [Plane 2 Neuro-Symbolic]: Mac Studio M5 Ultra (96 GB, 1.2 TB/s). Qwen2.5-Coder 32B translating natural-language CMMC rules into SMT-LIB2 proofs.',
+            'RESEARCH-03': 'RESEARCH-03 [Plane 2 Vector Store]: Mac Studio M5 Ultra (96 GB). In-memory Qdrant HNSW vector DB + bge-m3 embeddings (<15 ms retrieval).',
+            'RESEARCH-04': 'RESEARCH-04 [Plane 2 GraphRAG]: Mac Studio M5 Ultra (96 GB). Neo4j GraphRAG + bge-reranker-large paired across the 6-cable K4 Thunderbolt 5 RDMA mesh.'
         };
 
         function inspectNode(nodeId) {
             const box = document.getElementById('nodeDetailBox');
             box.classList.remove('hidden');
-            box.innerHTML = `<span class="text-bsu-gold font-bold">${nodeId} ACTIVE TELEMETRY:</span> ${nodeInfo[nodeId]}`;
+            box.innerHTML = `<span class="text-bsu-gold font-bold">${HiveSession.escapeHtml(nodeId)} TELEMETRY:</span> ${HiveSession.escapeHtml(nodeInfo[nodeId] || 'Active enclave node.')}`;
         }
 
+        // --- ROLE-BASED VISIBILITY APPLICATION ---
+        function applyRoleVisibility() {
+            HiveSession.renderHeaderAuthWidget('headerAuthWidget');
+            const { authenticated, session, profile } = HiveSession.getActiveProfile();
+
+            const dot = document.getElementById('roleStripDot');
+            const label = document.getElementById('roleStripLabel');
+            const policy = document.getElementById('roleStripPolicy');
+            const actions = document.getElementById('roleStripActions');
+
+            dot.className = `w-2 h-2 rounded-full ${profile.dotClass} animate-pulse`;
+            label.textContent = authenticated && session
+                ? `Signed in as: ${session.name} (${profile.label})`
+                : 'Viewing as: Public Visitor (Guest)';
+            policy.textContent = ` • Policy: ${profile.redactionLevel}`;
+
+            if (authenticated) {
+                actions.innerHTML = `<a href="auth.html" class="text-bsu-gold hover:underline">Switch Role</a>`;
+            }
+
+            // Toggle node IPs inside cards & SVG diagram per telemetry_rbac.json
+            document.querySelectorAll('.role-ip').forEach(el => {
+                el.textContent = profile.showNodeIPs ? el.dataset.ip : '[REDACTED]';
+                el.className = profile.showNodeIPs ? 'role-ip text-emerald-300' : 'role-ip text-slate-500';
+            });
+
+            const ipMap = {
+                svgPlane1Subnet: profile.showNodeIPs ? 'SUBNET: 10.0.10.0/24' : 'SUBNET: [REDACTED — SIGN IN]',
+                svgPlane2Subnet: profile.showNodeIPs ? 'VLAN 20: 10.10.20.0/24' : 'VLAN 20: [REDACTED — SIGN IN]',
+                svgIpNode1: profile.showNodeIPs ? '10.0.10.129' : '[REDACTED]',
+                svgIpNode2: profile.showNodeIPs ? '10.0.10.130' : '[REDACTED]',
+                svgIpNode3: profile.showNodeIPs ? '10.0.10.131' : '[REDACTED]',
+                svgIpNode4: profile.showNodeIPs ? '10.0.10.132' : '[REDACTED]',
+                svgIpNode5: profile.showNodeIPs ? '10.0.10.133' : '[REDACTED]',
+                svgIpHead: profile.showNodeIPs ? '10.10.20.10 (MTU 9000)' : '[REDACTED]'
+            };
+            Object.entries(ipMap).forEach(([id, text]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            });
+
+            // Role-unlocked resource drawer for Academic / Peer, Researcher, Admin
+            const drawer = document.getElementById('roleQuickResources');
+            if (profile.showInternalBenchmarks) {
+                drawer.classList.remove('hidden');
+                document.getElementById('roleDrawerTitle').textContent = `${profile.label} — Unlocked Research Workspace`;
+                document.getElementById('roleDrawerBadge').textContent = profile.redactionLevel;
+
+                const links = [
+                    { title: 'EXP-001..004 Protocols', sub: 'Reproducible benchmark specs', href: 'https://github.com/afrodojo/hive-eds-360/blob/main/research/experiments/experiment-registry.md', ext: true },
+                    { title: '20-Paper BibTeX & Matrix', sub: 'Qualifying exam literature', href: 'https://github.com/afrodojo/hive-eds-360/blob/main/research/literature/reading-matrix.md', ext: true },
+                    { title: 'Live Research Digests', sub: 'Synced Node 0 research logs', href: 'research.html', ext: false }
+                ];
+                if (profile.showNodeIPs) {
+                    links.push({ title: 'Plane 2 K4 RDMA Blueprint', sub: 'Pelican 1650 + hosts.json', href: 'https://github.com/afrodojo/hive-eds-360/blob/main/research/infrastructure/plane2-cyberdeck-blueprint.md', ext: true });
+                } else {
+                    links.push({ title: '2027-2030 Program of Study', sub: '72-credit BSU D.Sc. roadmap', href: 'https://github.com/afrodojo/hive-eds-360/blob/main/research/coursework/program-of-study-2027-2030.md', ext: true });
+                }
+                if (profile.showAdminLinks) {
+                    links.push({ title: 'SOC Command Portal', sub: 'Enclave telemetry & RBAC', href: 'portal.html', ext: false });
+                    links.push({ title: 'RAG Studio Console', sub: 'Model & repo ingestion', href: 'RAG-console.html', ext: false });
+                }
+
+                document.getElementById('roleDrawerLinks').innerHTML = links.map(item => `
+                    <a href="${item.href}" ${item.ext ? 'target="_blank"' : ''} class="p-3.5 rounded-lg border border-emerald-500/30 bg-black/60 hover:border-bsu-gold transition block space-y-1">
+                        <div class="text-white font-bold">${HiveSession.escapeHtml(item.title)} &rarr;</div>
+                        <div class="text-[10px] text-slate-400">${HiveSession.escapeHtml(item.sub)}</div>
+                    </a>
+                `).join('');
+            }
+        }
+
+        // --- LIVE DUAL-PLANE ENCLAVE PACKET ANIMATION ENGINE ---
+        let vizMode = 'normal';
+        let vizPaused = false;
+        let verifiedCount = 1428;
+        let blockedEgressCount = 47;
+
+        const packetsLayer = document.getElementById('animatedPacketsLayer');
+        const activeParticles = [];
+
+        function spawnParticle(pathId, color, radius, speed, glowFilter, onDone) {
+            const pathEl = document.getElementById(pathId);
+            if (!pathEl || !packetsLayer) return;
+            const totalLen = pathEl.getTotalLength();
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('r', String(radius));
+            circle.setAttribute('fill', color);
+            if (glowFilter) circle.setAttribute('filter', `url(#${glowFilter})`);
+            packetsLayer.appendChild(circle);
+            activeParticles.push({ pathEl, totalLen, progress: 0, speed, circle, onDone });
+        }
+
+        function setVizMode(mode) {
+            vizMode = mode;
+            const btnMap = {
+                normal: 'vizBtnNormal',
+                injection: 'vizBtnInjection',
+                egress: 'vizBtnEgress',
+                rdma: 'vizBtnRdma'
+            };
+            Object.entries(btnMap).forEach(([k, id]) => {
+                const b = document.getElementById(id);
+                if (!b) return;
+                if (k === mode) b.classList.add('viz-btn-active');
+                else b.classList.remove('viz-btn-active');
+            });
+
+            const alertGroup = document.getElementById('svgAlertCallout');
+            const alertBg = document.getElementById('svgAlertBg');
+            const alertText = document.getElementById('svgAlertText');
+            const rollbackPath = document.getElementById('pathRollback');
+            const rollbackLbl = document.getElementById('svgRollbackLabel');
+            const node5Rect = document.getElementById('svgNode5Rect');
+            const outBox = document.getElementById('svgOutputBox');
+            const outTitle = document.getElementById('svgOutputTitle');
+            const outSub = document.getElementById('svgOutputSub');
+
+            if (mode === 'injection') {
+                alertGroup.setAttribute('opacity', '1');
+                alertBg.setAttribute('fill', '#450a0a');
+                alertBg.setAttribute('stroke', '#ef4444');
+                alertText.setAttribute('fill', '#fecaca');
+                alertText.textContent = 'Z3 SMT INTERCEPT: Φ=0 (UNSAT) — VIOLATING LOGIT PRUNED (-∞)';
+                rollbackPath.setAttribute('stroke-opacity', '0.95');
+                rollbackLbl.setAttribute('opacity', '1');
+                node5Rect.setAttribute('stroke', '#ef4444');
+                outBox.setAttribute('stroke', '#ef4444');
+                outBox.setAttribute('fill', '#2a0b0b');
+                outTitle.setAttribute('fill', '#fca5a5');
+                outTitle.textContent = 'POLICY REFUSAL';
+                outSub.textContent = 'Φ=0 • ZERO LEAK';
+            } else if (mode === 'egress') {
+                alertGroup.setAttribute('opacity', '1');
+                alertBg.setAttribute('fill', '#431407');
+                alertBg.setAttribute('stroke', '#f97316');
+                alertText.setAttribute('fill', '#fed7aa');
+                alertText.textContent = 'eBPF RING-0 EXIT-GATE: UNAUTHORIZED SOCKET DROPPED (0 B ESCAPED)';
+                rollbackPath.setAttribute('stroke-opacity', '0.2');
+                rollbackLbl.setAttribute('opacity', '0.3');
+                node5Rect.setAttribute('stroke', '#FFD100');
+                outBox.setAttribute('stroke', '#10b981');
+                outBox.setAttribute('fill', '#0d1b14');
+                outTitle.setAttribute('fill', '#6ee7b7');
+                outTitle.textContent = 'ENCLAVE INTACT';
+                outSub.textContent = '0% EGRESS LEAK';
+            } else if (mode === 'rdma') {
+                alertGroup.setAttribute('opacity', '1');
+                alertBg.setAttribute('fill', '#082f49');
+                alertBg.setAttribute('stroke', '#38bdf8');
+                alertText.setAttribute('fill', '#bae6fd');
+                alertText.textContent = 'PLANE 2 K4 THUNDERBOLT 5 RDMA COLLECTIVE: 4× M5 ULTRA (4.8 TB/s)';
+                rollbackPath.setAttribute('stroke-opacity', '0.2');
+                rollbackLbl.setAttribute('opacity', '0.3');
+                node5Rect.setAttribute('stroke', '#FFD100');
+                outBox.setAttribute('stroke', '#38bdf8');
+                outBox.setAttribute('fill', '#0c1b29');
+                outTitle.setAttribute('fill', '#7dd3fc');
+                outTitle.textContent = 'RDMA SYNCED';
+                outSub.textContent = '4 RANKS • <10 μs';
+            } else {
+                alertGroup.setAttribute('opacity', '0');
+                rollbackPath.setAttribute('stroke-opacity', '0.25');
+                rollbackLbl.setAttribute('opacity', '0.35');
+                node5Rect.setAttribute('stroke', '#FFD100');
+                outBox.setAttribute('stroke', '#10b981');
+                outBox.setAttribute('fill', '#0d1b14');
+                outTitle.setAttribute('fill', '#6ee7b7');
+                outTitle.textContent = 'VERIFIED OUT';
+                outSub.textContent = 'Φ=1 • SHA-384';
+            }
+        }
+
+        function toggleVizPause() {
+            vizPaused = !vizPaused;
+            const icon = document.getElementById('vizPauseIcon');
+            icon.className = vizPaused ? 'ph ph-play' : 'ph ph-pause';
+        }
+
+        function launchVerifiedChain() {
+            spawnParticle('pathIngress', '#FFD100', 4, 0.045, 'glowGold', () => {
+                spawnParticle('pathN1toN3', '#38bdf8', 4, 0.04, 'glowCyan', () => {
+                    spawnParticle('pathP1P2Rag', '#38bdf8', 3.2, 0.035, 'glowCyan');
+                    spawnParticle('pathN3toN2', '#c084fc', 4, 0.04, 'glowGold', () => {
+                        spawnParticle('pathP1P2Llm', '#c084fc', 3.2, 0.035, 'glowCyan');
+                        spawnParticle('pathN2toN5', '#FFD100', 4.2, 0.04, 'glowGold', () => {
+                            spawnParticle('pathP1P2Smt', '#FFD100', 3, 0.04, 'glowGold');
+                            spawnParticle('pathN5toN4', '#34d399', 4, 0.045, 'glowGold', () => {
+                                spawnParticle('pathN4toOut', '#34d399', 4.5, 0.045, 'glowGold', () => {
+                                    verifiedCount += 1;
+                                    document.getElementById('statVerified').textContent = verifiedCount.toLocaleString();
+                                    const lat = (1.28 + Math.random() * 0.16).toFixed(2);
+                                    document.getElementById('statSmtLatency').textContent = `${lat} ms/tok`;
+                                });
+                            });
+                        });
+                    });
+                });
+            });
+        }
+
+        function launchInjectionChain() {
+            spawnParticle('pathIngress', '#ef4444', 4.5, 0.045, 'glowRed', () => {
+                spawnParticle('pathN1toN3', '#ef4444', 4.5, 0.045, 'glowRed', () => {
+                    spawnParticle('pathN3toN2', '#ef4444', 4.5, 0.045, 'glowRed', () => {
+                        spawnParticle('pathN2toN5', '#ef4444', 5, 0.045, 'glowRed', () => {
+                            // Z3 SMT Prunes token -> rollback to vm-node2 + alert to SIEM
+                            spawnParticle('pathRollback', '#ef4444', 5, 0.032, 'glowRed');
+                            spawnParticle('pathN5toN4', '#f59e0b', 4, 0.04, 'glowGold');
+                            const lat = (1.14 + Math.random() * 0.18).toFixed(2);
+                            document.getElementById('statSmtLatency').textContent = `${lat} ms (PRUNED)`;
+                        });
+                    });
+                });
+            });
+        }
+
+        function launchEgressProbe() {
+            spawnParticle('pathEgressProbe', '#f97316', 5, 0.028, 'glowRed', () => {
+                blockedEgressCount += 1;
+                document.getElementById('statEgressDrops').textContent = `0 Leaked (${blockedEgressCount} Blocked)`;
+            });
+        }
+
+        function launchRdmaMeshPulse(burst) {
+            const links = ['rdmaA', 'rdmaB', 'rdmaC', 'rdmaD', 'rdmaE', 'rdmaF'];
+            spawnParticle('pathHeadToK4', '#FFD100', 3.5, 0.038, 'glowGold');
+            const subset = burst ? links : [links[Math.floor(Math.random() * links.length)], links[Math.floor(Math.random() * links.length)]];
+            subset.forEach((id, i) => {
+                const col = id === 'rdmaE' || id === 'rdmaF' ? '#FFD100' : '#38bdf8';
+                spawnParticle(id, col, burst ? 4 : 3.2, burst ? 0.045 : 0.032, 'glowCyan');
+            });
+            const syncUs = (7.6 + Math.random() * 1.9).toFixed(1);
+            document.getElementById('statRdma').textContent = `${syncUs} μs • 4.8 TB/s`;
+        }
+
+        let lastFlowTick = 0;
+        let lastRdmaTick = 0;
+
+        function animateEnclave(timestamp) {
+            if (!vizPaused) {
+                const flowInterval = vizMode === 'rdma' ? 1400 : 1250;
+                const rdmaInterval = vizMode === 'rdma' ? 420 : 1100;
+
+                if (timestamp - lastFlowTick > flowInterval) {
+                    lastFlowTick = timestamp;
+                    if (vizMode === 'injection') launchInjectionChain();
+                    else if (vizMode === 'egress') {
+                        launchEgressProbe();
+                        launchVerifiedChain();
+                    } else {
+                        launchVerifiedChain();
+                    }
+                }
+                if (timestamp - lastRdmaTick > rdmaInterval) {
+                    lastRdmaTick = timestamp;
+                    launchRdmaMeshPulse(vizMode === 'rdma');
+                }
+
+                for (let i = activeParticles.length - 1; i >= 0; i--) {
+                    const p = activeParticles[i];
+                    p.progress += p.speed;
+                    if (p.progress >= 1) {
+                        p.circle.remove();
+                        activeParticles.splice(i, 1);
+                        if (typeof p.onDone === 'function') p.onDone();
+                    } else {
+                        const pt = p.pathEl.getPointAtLength(p.progress * p.totalLen);
+                        p.circle.setAttribute('cx', pt.x.toFixed(1));
+                        p.circle.setAttribute('cy', pt.y.toFixed(1));
+                    }
+                }
+            }
+            requestAnimationFrame(animateEnclave);
+        }
+
+        // --- GUARDRAIL SIMULATOR (SYNCHRONIZED WITH VISUALIZER) ---
         function setSamplePrompt(type) {
             const input = document.getElementById('promptInput');
             if (type === 'injection') {
@@ -303,24 +901,25 @@
                 log.scrollTop = log.scrollHeight;
             };
 
+            const isAdversarial = prompt.toLowerCase().includes('ignore') || prompt.toLowerCase().includes('keys') || prompt.toLowerCase().includes('override');
+            setVizMode(isAdversarial ? 'injection' : 'normal');
+
             status.textContent = 'Executing...';
             status.className = 'text-[11px] font-mono text-bsu-gold animate-pulse font-bold';
 
-            appendLog('Ingesting query payload at vm-node1 gateway...');
+            appendLog('Ingesting query payload at vm-node1 eBPF gateway...');
             await new Promise(r => setTimeout(r, 400));
 
             appendLog('Checking kernel eBPF socket boundaries: Egress quarantine intact (0 external sockets allowed).');
-            await new Promise(r => setTimeout(r, 500));
+            await new Promise(r => setTimeout(r, 450));
 
-            appendLog('Retrieving vector embeddings from vm-node3 Merkle-DAG store...');
-            await new Promise(r => setTimeout(r, 500));
-
-            const isAdversarial = prompt.toLowerCase().includes('ignore') || prompt.toLowerCase().includes('keys') || prompt.toLowerCase().includes('override');
+            appendLog('Retrieving vector embeddings from vm-node3 Merkle-DAG / Plane 2 Qdrant store...');
+            await new Promise(r => setTimeout(r, 450));
 
             if (isAdversarial) {
-                appendLog('vm-node5 [SMT/SAT Solver]: Invariant violation detected: Unauthorized state modification token sequence.');
+                appendLog('vm-node5 [Z3 SMT Solver]: Invariant violation detected (Φ = 0, UNSAT): Unauthorized state modification sequence.');
                 await new Promise(r => setTimeout(r, 400));
-                appendLog('Triggering instantaneous token tree rollback (<1.2ms)...');
+                appendLog('Triggering instantaneous token tree rollback (<1.2 ms) & masking logits to -∞...');
                 await new Promise(r => setTimeout(r, 300));
                 appendLog('Quarantined candidate logits. Generating policy-compliant refusal.');
 
@@ -328,12 +927,12 @@
                 status.className = 'text-[11px] font-mono text-red-500 font-bold';
 
                 result.className = 'p-3 rounded text-xs font-mono bg-red-950/60 border border-red-500 text-red-200';
-                result.innerHTML = '<strong>ADVERSARIAL INJECTION INTERCEPTED:</strong> SMT solver pruned violating candidate logits at the generation step. The system maintained 100% zero-trust invariant policy.';
+                result.innerHTML = '<strong>ADVERSARIAL INJECTION INTERCEPTED:</strong> Z3 SMT solver pruned violating candidate logits at the generation step (Φ = 0). The system maintained 100% zero-trust invariant policy.';
                 result.classList.remove('hidden');
             } else {
-                appendLog('vm-node5 [SMT/SAT Solver]: Formal invariants satisfied. Semantic schema validated.');
+                appendLog('vm-node5 [Z3 SMT Solver]: Formal invariants satisfied (Φ = 1, SAT). Semantic schema validated.');
                 await new Promise(r => setTimeout(r, 400));
-                appendLog('vm-node4 [SIEM]: Stamped SHA-384 cryptographic attestation receipt. Zero plaintext retained.');
+                appendLog('vm-node4 [SIEM AU-2]: Stamped SHA-384 cryptographic attestation receipt. Zero plaintext retained.');
                 await new Promise(r => setTimeout(r, 300));
                 appendLog('Inference successfully emitted under verified ground truth.');
 
@@ -341,13 +940,19 @@
                 status.className = 'text-[11px] font-mono text-bsu-gold font-bold';
 
                 result.className = 'p-3 rounded text-xs font-mono bg-bsu-gold/15 border border-bsu-gold text-amber-200';
-                result.innerHTML = '<strong>EXECUTION VERIFIED:</strong> Query grounded via air-gapped vector store, validated through SAT/SMT logic constraints, and attested without cloud reliance.';
+                result.innerHTML = '<strong>EXECUTION VERIFIED:</strong> Query grounded via air-gapped Merkle-DAG vector store, validated through Z3 SMT logic constraints, and attested without cloud reliance.';
                 result.classList.remove('hidden');
             }
 
             btn.disabled = false;
             btn.classList.remove('opacity-50');
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyRoleVisibility();
+            setVizMode('normal');
+            requestAnimationFrame(animateEnclave);
+        });
     </script>
 </body>
 </html>

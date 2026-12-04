@@ -50,12 +50,11 @@
                 </div>
             </a>
 
-            <nav class="flex items-center space-x-6 text-xs font-mono">
-                <a href="index.html" class="text-slate-300 hover:text-bsu-gold transition-colors">Enclave Telemetry</a>
-                <a href="about.html" class="text-bsu-gold font-bold border-b border-bsu-gold pb-0.5">About Me</a>
-                <a href="index.html#simulator" class="px-3.5 py-1.5 rounded bg-bsu-gold text-black font-bold hover:bg-bsu-goldhover transition-all">
-                    Guardrail Simulator
-                </a>
+            <nav class="flex items-center space-x-5 text-xs font-mono">
+                <a href="index.html" class="text-slate-300 hover:text-bsu-gold transition-colors">Enclave Flow</a>
+                <a href="research.html" class="text-slate-300 hover:text-bsu-gold transition-colors">Research Hub</a>
+                <a href="about.html" class="text-bsu-gold font-bold border-b border-bsu-gold pb-0.5">About</a>
+                <div id="headerAuthWidget"></div>
             </nav>
         </div>
     </header>
@@ -149,8 +148,14 @@
 
     <!-- Footer -->
     <footer class="border-t border-bsu-cardborder bg-bsu-black py-6 text-center text-xs text-bsu-textdim font-mono">
-        <p>&copy; 2026 Asaad Morman &bull; Doctor of Science in Computer Science &bull; Bowie State University</p>
+        <p>&copy; 2026 Asaad Morman &bull; Doctoral Student &bull; Bowie State University</p>
         <p class="mt-1">hive.eds-360.com &bull; Sovereign AI Enclave &bull; High-Assurance Computing</p>
     </footer>
+    <script src="assets/js/enclave-session.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.HiveSession) HiveSession.renderHeaderAuthWidget('headerAuthWidget');
+        });
+    </script>
 </body>
 </html>
