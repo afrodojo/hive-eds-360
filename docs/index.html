@@ -723,7 +723,8 @@
                     links.push({ title: '2027-2030 Program of Study', sub: '72-credit BSU D.Sc. roadmap', href: 'https://github.com/afrodojo/hive-eds-360/blob/main/research/coursework/program-of-study-2027-2030.md', ext: true });
                 }
                 if (profile.showAdminLinks) {
-                    links.push({ title: 'SOC Command Portal', sub: 'Enclave telemetry & RBAC', href: 'portal.html', ext: false });
+                    links.push({ title: 'Admin Command Dashboard', sub: 'Metrics, users, activity & audit', href: 'admin.html', ext: false });
+                    links.push({ title: 'Testing & Diagnostics Suite', sub: 'Live 6-check enclave test runner', href: 'admin.html', ext: false });
                     links.push({ title: 'RAG Studio Console', sub: 'Model & repo ingestion', href: 'RAG-console.html', ext: false });
                 }
 
@@ -972,6 +973,9 @@
 
             const isAdversarial = prompt.toLowerCase().includes('ignore') || prompt.toLowerCase().includes('keys') || prompt.toLowerCase().includes('override');
             setVizMode(isAdversarial ? 'injection' : 'normal');
+            if (window.HiveSession && HiveSession.recordActivity) {
+                HiveSession.recordActivity('SIMULATOR_EXECUTED', `Executed guardrail simulation (${isAdversarial ? 'Adversarial Injection -> Φ=0 UNSAT' : 'Valid Spec -> Φ=1 SAT'}).`);
+            }
 
             status.textContent = 'Executing...';
             status.className = 'text-[11px] font-mono text-bsu-gold animate-pulse font-bold';

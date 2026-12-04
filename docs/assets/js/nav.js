@@ -4,6 +4,7 @@
     let badgeDest = "window.location.href='auth.html'";
     let authBtnLabel = 'Log In / Sign Up';
     let authBtnAction = "window.location.href='auth.html'";
+    let adminPillHtml = '';
 
     try {
         const raw = localStorage.getItem('hive_enclave_session');
@@ -20,6 +21,9 @@
                 const safeName = String(s.name || st.lbl).replace(/[<>&"']/g, '');
                 badgeClasses = st.cls;
                 badgeHtml = `<span class="w-2 h-2 rounded-full ${st.dot} animate-pulse"></span> ${st.lbl} (${safeName})`;
+                if (s.role === 'ADMIN') {
+                    adminPillHtml = `<a href="admin.html" class="bg-amber-400 hover:bg-amber-300 text-black text-xs font-extrabold px-3 py-2 rounded-lg transition font-mono">Admin Console</a>`;
+                }
                 if (s.isRegisteredAccount) {
                     badgeDest = "window.location.href='profile.html'";
                     authBtnLabel = 'My Profile';
@@ -54,6 +58,7 @@
         </nav>
 
         <div class="flex items-center gap-3">
+            ${adminPillHtml}
             <button onclick="triggerStripeCheckout('donation')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow accent-glow">
                 <i class="fas fa-heart text-amber-300"></i> Donate
             </button>

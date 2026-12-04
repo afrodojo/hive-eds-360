@@ -4,7 +4,16 @@
 (function (global) {
     const SESSION_KEY = 'hive_enclave_session';
     const ACCOUNTS_KEY = 'hive_enclave_accounts_v1';
+    const AUDIT_LOG_KEY = 'hive_enclave_audit_log_v1';
+    const MAX_AUDIT_EVENTS = 250;
     const PBKDF2_ITERATIONS = 150000;
+
+    const AUTHORIZED_ADMIN_EMAILS = new Set([
+        'cyberdojosensei@gmail.com',
+        'asaad.morman@eds-360.com',
+        'dassenseibsu@pm.me',
+        'dassensebsu@pm.me'
+    ]);
 
     const ROLE_PROFILES = {
         PUBLIC: {
@@ -53,7 +62,7 @@
             showInternalBenchmarks: true,
             showAdminLinks: true,
             redactionLevel: 'NONE',
-            permissions: ['Full Plane 1 & Plane 2 Telemetry', 'SIEM AU-2 & SOC Portal', 'Admin Console Access']
+            permissions: ['Admin Dashboard & User Management', 'Live Testing & Diagnostics Suite', 'Reports, SIEM AU-2 & Audit Exports', 'Full Plane 1 & Plane 2 Telemetry']
         }
     };
 
@@ -148,7 +157,88 @@
 
     function isAuthorizedAdminEmail(email) {
         const lower = normalizeEmail(email);
-        return lower.endsWith('@eds-360.com') || lower === 'dassenseibsu@pm.me' || lower.endsWith('@bowiestate.edu');
+        return (
+            AUTHORIZED_ADMIN_EMAILS.has(lower) ||
+            lower.endsWith('@eds-360.com') ||
+            lower.endsWith('@bowiestate.edu')
+        );
+    }
+
+    // --- ACTIVITY AUDIT LOG ENGINE (Zero secrets/passwords ever stored) ---
+    function loadAuditLog() {
+        try {
+            const raw = localStorage.getItem(AUDIT_LOG_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+            return [];
+        }
+    }
+
+    function recordActivity(eventType, summary, extra) {
+        try {
+            const session = getSession();
+            const logs = loadAuditLog();
+            const entry = {
+                id: 'EVT-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 900 + 100),
+                timestamp: new Date().toISOString(),
+                eventType: String(eventType || 'SYSTEM_EVENT'),
+                actorEmail: (extra && extra.actorEmail) || (session && session.email) || 'guest@public.visitor',
+                actorRole: (extra && extra.actorRole) || (session && session.role) || 'PUBLIC',
+                summary: String(summary || ''),
+                page: (typeof location !== 'undefined' && location.pathname) ? location.pathname.split('/').pop() || 'index.html' : 'runtime'
+            };
+            logs.unshift(entry);
+            if (logs.length > MAX_AUDIT_EVENTS) logs.length = MAX_AUDIT_EVENTS;
+            localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(logs));
+            return entry;
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function getActivityLogs() {
+        return loadAuditLog();
+    }
+
+    function clearActivityLogs() {
+        localStorage.setItem(AUDIT_LOG_KEY, '[]');
+        recordActivity('AUDIT_LOG_CLEARED', 'Admin cleared local browser activity log history.');
+    }
+
+    function listAllAccounts() {
+        const map = loadAccountsMap();
+        return Object.values(map)
+            .map(toPublicAccountView)
+            .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    }
+
+    function adminSetUserRole(targetEmailInput, newRole) {
+        const { authenticated, profile, session } = getActiveProfile();
+        if (!authenticated || !profile.showAdminLinks) {
+            throw new Error('Admin privileges required to modify user roles.');
+        }
+        const targetEmail = normalizeEmail(targetEmailInput);
+        if (!ROLE_PROFILES[newRole]) throw new Error('Invalid role identifier.');
+        if (newRole === 'ADMIN' && !isAuthorizedAdminEmail(targetEmail)) {
+            throw new Error('Target email is not on the authorized admin allowlist.');
+        }
+        const accounts = loadAccountsMap();
+        const account = accounts[targetEmail];
+        if (!account) throw new Error('Target account not found.');
+
+        const oldRole = account.role;
+        account.role = newRole;
+        account.updatedAt = new Date().toISOString();
+        accounts[targetEmail] = account;
+        saveAccountsMap(accounts);
+
+        if (session && normalizeEmail(session.email) === targetEmail) {
+            buildSessionFromAccount(account);
+        }
+        recordActivity('ADMIN_ROLE_UPDATED', `Changed ${targetEmail} role from ${oldRole} to ${newRole}.`);
+        return toPublicAccountView(account);
     }
 
     function evaluatePasswordStrength(password) {
@@ -237,7 +327,7 @@
             throw new Error('Please enter your university, lab, or organization.');
         }
         if (role === 'ADMIN' && !isAuthorizedAdminEmail(email)) {
-            throw new Error('Admin accounts require an authorized @eds-360.com, @bowiestate.edu, or lab coordinator email.');
+            throw new Error('Admin accounts require cyberdojosensei@gmail.com, dassenseibsu@pm.me, @eds-360.com, or @bowiestate.edu.');
         }
 
         const accounts = loadAccountsMap();
@@ -276,6 +366,7 @@
         accounts[email] = account;
         saveAccountsMap(accounts);
         const session = buildSessionFromAccount(account);
+        recordActivity('ACCOUNT_CREATED', `Registered new ${role} account for ${name} (${email}).`, { actorEmail: email, actorRole: role });
 
         return { account: toPublicAccountView(account), session, recoveryKey };
     }
@@ -296,6 +387,7 @@
         }
 
         const session = buildSessionFromAccount(account);
+        recordActivity('USER_SIGN_IN', `Signed in as ${account.role} (${account.email}).`, { actorEmail: account.email, actorRole: account.role });
         return { account: toPublicAccountView(account), session };
     }
 
@@ -331,6 +423,7 @@
         accounts[email] = account;
         saveAccountsMap(accounts);
         const session = buildSessionFromAccount(account);
+        recordActivity('PROFILE_UPDATED', `Updated profile metadata (role: ${account.role}, org: ${account.affiliation || 'N/A'}).`, { actorEmail: account.email, actorRole: account.role });
         return { account: toPublicAccountView(account), session };
     }
 
@@ -357,6 +450,7 @@
 
         accounts[email] = account;
         saveAccountsMap(accounts);
+        recordActivity('PASSWORD_CHANGED', `Rotated PBKDF2-SHA256 password hash for ${email}.`, { actorEmail: email, actorRole: account.role });
         return toPublicAccountView(account);
     }
 
@@ -380,6 +474,7 @@
 
         accounts[email] = account;
         saveAccountsMap(accounts);
+        recordActivity('RECOVERY_KEY_ROTATED', `Rotated 12-character recovery key for ${email}.`, { actorEmail: email, actorRole: account.role });
         return newKey;
     }
 
@@ -415,6 +510,7 @@
         accounts[email] = account;
         saveAccountsMap(accounts);
         const session = buildSessionFromAccount(account);
+        recordActivity('PASSWORD_RESET', `Reset password via Recovery Key for ${email}.`, { actorEmail: email, actorRole: account.role });
         return { account: toPublicAccountView(account), session, newRecoveryKey: rotatedKey };
     }
 
@@ -431,6 +527,7 @@
 
         delete accounts[email];
         saveAccountsMap(accounts);
+        recordActivity('ACCOUNT_DELETED', `Deleted local account ${email}.`, { actorEmail: email, actorRole: account.role });
         clearSession();
         return true;
     }
@@ -521,7 +618,8 @@
                         <span>${escapeHtml(profile.shortLabel)}</span>
                         <span class="hidden xl:inline text-slate-300">(${display})</span>
                     </a>
-                    ${isRegisteredAccount ? `<a href="profile.html" class="hidden sm:inline text-[11px] font-mono text-bsu-gold hover:underline">Profile</a>` : ''}
+                    ${profile.showAdminLinks ? `<a href="admin.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-bsu-gold/60 bg-bsu-gold/15 text-bsu-gold hover:bg-bsu-gold hover:text-black text-[11px] font-mono font-bold transition">Admin</a>` : ''}
+                    ${isRegisteredAccount ? `<a href="profile.html" class="hidden sm:inline text-[11px] font-mono text-slate-300 hover:text-bsu-gold transition">Profile</a>` : ''}
                     <button type="button" onclick="HiveSession.signOutAndReload()" class="text-[11px] font-mono text-slate-400 hover:text-white transition" title="Sign out">
                         Sign Out
                     </button>
@@ -537,6 +635,8 @@
     }
 
     function signOutAndReload() {
+        const s = getSession();
+        if (s) recordActivity('SIGN_OUT', `Signed out (${s.email || s.role}).`, { actorEmail: s.email, actorRole: s.role });
         clearSession();
         window.location.reload();
     }
@@ -544,6 +644,7 @@
     global.HiveSession = {
         ROLE_PROFILES,
         AVATAR_ACCENTS,
+        isAuthorizedAdminEmail,
         evaluatePasswordStrength,
         registerAccount,
         authenticateAccount,
@@ -552,6 +653,11 @@
         rotateRecoveryKey,
         resetPasswordWithRecoveryKey,
         deleteAccount,
+        listAllAccounts,
+        adminSetUserRole,
+        recordActivity,
+        getActivityLogs,
+        clearActivityLogs,
         getSession,
         setSession,
         clearSession,

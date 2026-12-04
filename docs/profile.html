@@ -90,6 +90,9 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-mono">
+                    <a href="admin.html" id="profileAdminBtn" class="hidden px-3.5 py-2 rounded-lg border border-indigo-500 bg-indigo-950/60 text-indigo-200 hover:bg-indigo-600 hover:text-white font-bold transition">
+                        <i class="ph ph-shield-star"></i> Admin Dashboard &amp; Reports &rarr;
+                    </a>
                     <a href="index.html" class="px-3.5 py-2 rounded-lg bg-bsu-gold text-black font-bold hover:bg-bsu-goldhover transition">Enclave Flow &rarr;</a>
                     <button type="button" onclick="exportProfileJson()" class="px-3.5 py-2 rounded-lg border border-bsu-cardborder bg-black text-slate-200 hover:border-bsu-gold transition">
                         <i class="ph ph-download-simple"></i> Export JSON
@@ -131,7 +134,7 @@
                                     <option value="PUBLIC">Public / Community</option>
                                     <option value="ACADEMIC_PEER">Academic / Peer Reviewer</option>
                                     <option value="RESEARCHER">Researcher / SBIR Partner</option>
-                                    <option value="ADMIN">Enclave Admin (@eds-360 / @bowiestate)</option>
+                                    <option value="ADMIN">Enclave Admin (cyberdojosensei@gmail.com / @eds-360)</option>
                                 </select>
                             </div>
                             <div>
@@ -318,6 +321,9 @@
             const badge = document.getElementById('summaryRoleBadge');
             badge.className = `px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-bold ${profile.badgeClasses}`;
             badge.textContent = profile.label;
+
+            const adminBtn = document.getElementById('profileAdminBtn');
+            if (adminBtn) adminBtn.classList.toggle('hidden', !profile.showAdminLinks);
 
             const subParts = [account.title, account.affiliation].filter(Boolean);
             document.getElementById('summarySubtitle').textContent = subParts.length ? subParts.join(' • ') : account.email;

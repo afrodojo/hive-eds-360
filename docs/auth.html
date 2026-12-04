@@ -163,7 +163,7 @@
                         </div>
                         <h3 class="text-sm font-bold text-white">Enclave Administrator</h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            Authorized lab operators (@eds-360.com / @bowiestate.edu). Full Plane 1 &amp; 2 telemetry + SOC Portal links.
+                            Authorized lab operators (cyberdojosensei@gmail.com, @eds-360.com, @bowiestate.edu). Admin Dashboard, Testing &amp; Reports.
                         </p>
                     </button>
                 </div>
@@ -204,6 +204,7 @@
                         <label for="loginDest" class="block text-slate-400 mb-1">After Sign In, Go To</label>
                         <select id="loginDest" class="w-full bg-black border border-bsu-cardborder rounded-lg p-2.5 text-white focus:outline-none focus:border-bsu-gold">
                             <option value="index.html">Live Enclave Animation &amp; Telemetry (index.html)</option>
+                            <option value="admin.html">Admin Dashboard — Metrics, Testing &amp; Reports (admin.html)</option>
                             <option value="profile.html">My Profile &amp; Account Settings (profile.html)</option>
                             <option value="research.html">Doctoral Research Hub &amp; Live Digests (research.html)</option>
                             <option value="about.html">Doctoral Student Bio (about.html)</option>
@@ -230,7 +231,7 @@
                                 <option value="ACADEMIC_PEER">Academic / Peer Reviewer</option>
                                 <option value="RESEARCHER">Researcher / SBIR Partner</option>
                                 <option value="PUBLIC">Public / Community</option>
-                                <option value="ADMIN">Enclave Admin (@eds-360 / @bowiestate)</option>
+                                <option value="ADMIN">Enclave Admin (cyberdojosensei@gmail.com / @eds-360)</option>
                             </select>
                         </div>
                     </div>
@@ -445,6 +446,7 @@
                 email: 'guest@public.visitor',
                 affiliation: 'Open Public View'
             });
+            HiveSession.recordActivity('PUBLIC_GUEST_ENTRY', 'Entered enclave portal as Public Visitor.', { actorEmail: 'guest@public.visitor', actorRole: 'PUBLIC' });
             window.location.href = 'index.html';
         }
 
