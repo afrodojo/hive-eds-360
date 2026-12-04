@@ -1,14 +1,28 @@
-﻿
+﻿# Linked companion repositories (pulled locally via Sync-LinkedPrivateRepos.ps1)
 linked_repos/
 
+# Deployment bundles
 deploy-site.zip
 deploy-site/
 
-deploy-site.zip
-deploy-site/
+# Local secrets & environment variables
+.env
+.env.local
 
-deploy-site.zip
-deploy-site/
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
 
-deploy-site.zip
-deploy-site/
+# LaTeX / BibTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Cloudflare Wrangler local cache
+.wrangler/

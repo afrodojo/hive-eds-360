@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "candidacy-duckdb": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-duckdb",
+        "--db-path",
+        "/mnt/nfs/research/candidacy_vault/03_indexes_and_manifests/ingestion_manifest.duckdb",
+        "--readonly"
+      ]
+    },
+    "candidacy-vault-fs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/mnt/nfs/research/candidacy_vault"
+      ]
+    },
+    "z3-formal-guardrail": {
+      "command": "/Users/asaadmorman/research-ops/.venv/bin/python",
+      "args": [
+        "/Users/asaadmorman/research-ops/guardrails/cosc522_z3_policy_verifier.py"
+      ]
+    }
+  }
+}

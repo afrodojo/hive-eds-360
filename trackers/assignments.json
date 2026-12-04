@@ -1,16 +1,44 @@
 ﻿[
   {
-    "course": "CS 8000",
-    "title": "Qualifying Exam Literature Review",
-    "due_date": "2026-10-16",
+    "course": "COSC 502",
+    "title": "Quantization & Bandwidth Profiler (FP32/FP16/BF16 on M5 Ultra K4 RDMA)",
+    "due_date": "2027-05-15",
+    "status": "Planned (Spring 2027)",
+    "access_tier": "academic"
+  },
+  {
+    "course": "COSC 504",
+    "title": "Deterministic Attestation Proxy (core-cpp <2ms Hot-Path & SHA-256 Audit)",
+    "due_date": "2027-05-15",
+    "status": "Planned (Spring 2027)",
+    "access_tier": "academic"
+  },
+  {
+    "course": "COSC 522",
+    "title": "SMT-LIB2 Policy-to-Proof Compiler (Z3/CVC5 CMMC 2.0 / NIST SP 800-171)",
+    "due_date": "2027-05-15",
+    "status": "Planned (Spring 2027)",
+    "access_tier": "academic"
+  },
+  {
+    "course": "COSC 514 / 528",
+    "title": "15 Core Credits Advancement to Candidacy Gate (>=3.25 GPA) & eBPF Exit-Gate Filter",
+    "due_date": "2027-08-15",
+    "status": "Upcoming (Summer 2027)",
+    "access_tier": "academic"
+  },
+  {
+    "course": "D.Sc. Qualifying Exam",
+    "title": "Qualifying Exam Literature Review & K4 RDMA / Z3-CVC5 Benchmarks",
+    "due_date": "2028-05-15",
     "status": "In Progress",
     "access_tier": "academic"
   },
   {
-    "course": "CS 8803",
-    "title": "Air-Gapped Vector Ingestion Benchmark",
-    "due_date": "2026-10-10",
-    "status": "Completed",
+    "course": "D.Sc. Governance",
+    "title": "Hard Deadline: Selection of Doctoral Advisor Form & Full POS Signatures",
+    "due_date": "2028-12-15",
+    "status": "Scheduled (Fall 2028)",
     "access_tier": "member_free"
   }
 ]

@@ -12,12 +12,15 @@ if (-not $GithubToken) {
     return
 }
 
-# 4 Exact Repositories from GitHub PAT Permissions
+# 7 Linked Doctoral, Enclave, Formal Decoding & Daily Operations Repositories
 $PrivateRepos = @(
     @{ Name = "eds-formal-rag"; Domain = "das.eds-360.com"; Url = "https://$GithubToken@github.com/afrodojo/eds-formal-rag.git" },
+    @{ Name = "sat-constrained-decoding-research"; Domain = "das.eds-360.com"; Url = "https://$GithubToken@github.com/afrodojo/sat-constrained-decoding-research.git" },
+    @{ Name = "enclave-control-plane"; Domain = "hive.eds-360.com"; Url = "https://$GithubToken@github.com/afrodojo/enclave-control-plane.git" },
+    @{ Name = "hive-alignment"; Domain = "hive-align.eds-360.com"; Url = "https://$GithubToken@github.com/afrodojo/hive-alignment.git" },
     @{ Name = "cyber-dojo-sensei"; Domain = "cyberdojosensei.eds-360.com"; Url = "https://$GithubToken@github.com/afrodojo/cyber-dojo-sensei.git" },
     @{ Name = "sensei-phd"; Domain = "hive.eds-360.com"; Url = "https://$GithubToken@github.com/afrodojo/sensei-phd.git" },
-    @{ Name = "AI-Lab-Hybrid-DASSensei"; Domain = "dassensei.eda-360.com"; Url = "https://$GithubToken@github.com/afrodojo/AI-Lab-Hybrid-DASSensei.git" }
+    @{ Name = "AI-Lab-Hybrid-DASSensei"; Domain = "dassensei.eds-360.com"; Url = "https://$GithubToken@github.com/afrodojo/AI-Lab-Hybrid-DASSensei.git" }
 )
 
 New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null

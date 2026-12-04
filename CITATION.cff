@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you reference this doctoral research hub or enclave architecture, please cite it using the metadata below."
+title: "HIVE-EDS-360: Sovereign AI Enclave Architecture and Doctoral Research Hub"
+type: software
+authors:
+  - family-names: "Morman"
+    given-names: "Asaad"
+    affiliation: "Bowie State University, Department of Computer Science"
+    email: "dassenseibsu@pm.me"
+repository-code: "https://github.com/afrodojo/hive-eds-360"
+url: "https://hive.eds-360.com"
+abstract: >-
+  Doctoral research hub and architectural documentation layer for investigating
+  sovereign air-gapped Retrieval-Augmented Generation (RAG), Linux eBPF kernel
+  egress quarantine, SMT/SAT-constrained decoding via Z3, and differentially
+  private Merkle-DAG vector retrieval.
+keywords:
+  - sovereign-ai
+  - air-gapped-rag
+  - ebpf-security
+  - smt-constrained-decoding
+  - differential-privacy
+  - formal-verification
+  - high-assurance-computing
+date-released: "2026-12-04"
+version: "0.1.0"
