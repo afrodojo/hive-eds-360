@@ -13,8 +13,8 @@ function triggerStripeCheckout(tierKey) {
         window.open(STRIPE_LINKS[tierKey], '_blank');
     } else {
         const emailSubject = encodeURIComponent(`Membership / Donation Inquiry: ${tierKey}`);
-        const emailBody = encodeURIComponent(`Hello,\n\nI would like to subscribe or donate to ${tierKey}.\n\nPrimary Contact: dassenseibsu@pm.me`);
-        window.location.href = `mailto:dassenseibsu@pm.me?subject=${emailSubject}&body=${emailBody}`;
+        const emailBody = encodeURIComponent(`Hello,\n\nI would like to subscribe or donate to ${tierKey}.\n\nPrimary Contact: hive@eds-360.com`);
+        window.location.href = `mailto:hive@eds-360.com?subject=${emailSubject}&body=${emailBody}`;
     }
 }
 

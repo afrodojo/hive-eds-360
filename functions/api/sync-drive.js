@@ -15,7 +15,7 @@
     try {
         const body = await request.json().catch(() => ({}));
         const fileName = body.fileName || "2026-10-14_Daily_Research_Package.md";
-        const targetAccount = "cyberdojosensei@gmail.com";
+        const targetAccount = env.ADMIN_ALERT_EMAIL || "hive@eds-360.com";
         const folderId = "1oMBRGMBAW_SeD69tLj_93y50qfEG4jko";
 
         const serviceAccountKey = env.GOOGLE_SERVICE_ACCOUNT_KEY;

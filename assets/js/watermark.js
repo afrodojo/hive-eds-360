@@ -4,7 +4,7 @@
  * Owner: Asaad Morman (Emerging Defense Solutions / Bowie State Univ)
  */
 function generateForensicSignature(docId, userEmail) {
-    const email = userEmail || localStorage.getItem('hive_user_email') || 'dassenseibsu@pm.me';
+    const email = userEmail || localStorage.getItem('hive_user_email') || 'hive@eds-360.com';
     const timestamp = new Date().toISOString();
     const sessionHash = btoa(`${email}|${docId}|${timestamp}|${navigator.userAgent}`).substring(0, 20);
     return {
@@ -15,7 +15,7 @@ function generateForensicSignature(docId, userEmail) {
 }
 
 function downloadWithWatermark(docTitle, docId) {
-    const userEmail = localStorage.getItem('hive_user_email') || 'dassenseibsu@pm.me';
+    const userEmail = localStorage.getItem('hive_user_email') || 'hive@eds-360.com';
     const sig = generateForensicSignature(docId, userEmail);
 
     const watermarkedPayload = `================================================================================

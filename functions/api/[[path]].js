@@ -17,7 +17,7 @@
         try {
             const body = await request.json().catch(() => ({}));
             const memberName = body.name || "Anonymous Researcher";
-            const email = body.email || "cyberdojosensei@gmail.com";
+            const email = body.email || env.ADMIN_ALERT_EMAIL || "hive@eds-360.com";
             const tier = body.tier || "Academic ($150/mo)";
             const notes = body.notes || "Inquiry regarding Bowie State zero-trust research enclave access.";
 

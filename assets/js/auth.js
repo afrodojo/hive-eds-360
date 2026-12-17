@@ -1,11 +1,12 @@
 ﻿// Security & Authentication Controller - Hive EDS-360
 function getCurrentUser() {
-    let u = localStorage.getItem("hive_user");
-    if (!u) {
-        u = JSON.stringify({ email: "das.student@eds-360.com", role: "Executive Admin", domain: "eds-360.com" });
-        localStorage.setItem("hive_user", u);
+    const u = localStorage.getItem("hive_user");
+    if (!u) return null;
+    try {
+        return JSON.parse(u);
+    } catch (err) {
+        return null;
     }
-    return JSON.parse(u);
 }
 
 // Global Data Stores
@@ -29,7 +30,7 @@ if (registeredModels.length === 0) {
 if (registeredCustomMachines.length === 0) {
     registeredCustomMachines = [
         { id: "MACH-01", name: "Node 2 (vLLM CUDA Cluster)", ip_address: "10.0.20.102", gpu_spec: "4x NVIDIA A100-SXM4-80GB", added_by: "system" },
-        { id: "MACH-02", name: "Tactical Edge Workstation 01", ip_address: "10.0.20.120", gpu_spec: "2x RTX 4090 / Apple M3 Max", added_by: "das.student@eds-360.com" }
+        { id: "MACH-02", name: "Tactical Edge Workstation 01", ip_address: "10.0.20.120", gpu_spec: "2x RTX 4090 / Apple M3 Max", added_by: "system" }
     ];
     localStorage.setItem("hive_custom_machines", JSON.stringify(registeredCustomMachines));
 }
@@ -76,9 +77,10 @@ function switchPortalMode(mode) {
 async function fetchGitHubRepoTelemetry(repoOwner = "afrodojo", repoName = "hive-eds-360") {
     try {
         const response = await fetch(`https://api.github.com/repos/${repoOwner}/${repoName}/commits?per_page=5`);
-        if (!response.ok) throw new Error("GitHub API rate limit or invalid endpoint");
+        if (!response.ok) return [];
         const commits = await response.json();
-        
+        if (!Array.isArray(commits)) return [];
+
         const gitHubEvents = commits.map(c => ({
             id: c.sha.substring(0, 7),
             author: c.commit.author.name,
@@ -88,16 +90,25 @@ async function fetchGitHubRepoTelemetry(repoOwner = "afrodojo", repoName = "hive
         }));
 
         localStorage.setItem("hive_github_live_commits", JSON.stringify(gitHubEvents));
-        logBOEEvent("GITHUB_SYNC_SUCCESS", `Synced ${gitHubEvents.length} live commits from ${repoOwner}/${repoName}`);
+        if (typeof logBOEEvent === "function") {
+            logBOEEvent("GITHUB_SYNC_SUCCESS", `Synced ${gitHubEvents.length} live commits from ${repoOwner}/${repoName}`);
+        }
         return gitHubEvents;
     } catch (err) {
         console.warn("GitHub API Fetch Warning:", err.message);
-        return JSON.parse(localStorage.getItem("hive_github_live_commits") || "[]");
+        const cached = JSON.parse(localStorage.getItem("hive_github_live_commits") || "[]");
+        return Array.isArray(cached) ? cached : [];
     }
 }
 
 function renderGitHubCommitsOnDashboard() {
-    const commits = JSON.parse(localStorage.getItem("hive_github_live_commits") || "[]");
+    let commits = [];
+    try {
+        const parsed = JSON.parse(localStorage.getItem("hive_github_live_commits") || "[]");
+        commits = Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+        commits = [];
+    }
     const container = document.getElementById("repoRegistryList");
     if (!container) return;
 

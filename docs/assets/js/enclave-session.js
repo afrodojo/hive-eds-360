@@ -8,12 +8,8 @@
     const MAX_AUDIT_EVENTS = 250;
     const PBKDF2_ITERATIONS = 150000;
 
-    const AUTHORIZED_ADMIN_EMAILS = new Set([
-        'cyberdojosensei@gmail.com',
-        'asaad.morman@eds-360.com',
-        'dassenseibsu@pm.me',
-        'dassensebsu@pm.me'
-    ]);
+    const SUPER_ADMIN_DOMAINS = ['eds-360.com', 'emergingdefensesolutions.com'];
+    const ACADEMIC_ADMIN_DOMAINS = ['bowiestate.edu'];
 
     const ROLE_PROFILES = {
         PUBLIC: {
@@ -157,9 +153,10 @@
 
     function isAuthorizedAdminEmail(email) {
         const lower = normalizeEmail(email);
+        if (!isValidEmail(lower)) return false;
         return (
-            AUTHORIZED_ADMIN_EMAILS.has(lower) ||
             lower.endsWith('@eds-360.com') ||
+            lower.endsWith('@emergingdefensesolutions.com') ||
             lower.endsWith('@bowiestate.edu')
         );
     }
@@ -327,7 +324,7 @@
             throw new Error('Please enter your university, lab, or organization.');
         }
         if (role === 'ADMIN' && !isAuthorizedAdminEmail(email)) {
-            throw new Error('Admin accounts require cyberdojosensei@gmail.com, dassenseibsu@pm.me, @eds-360.com, or @bowiestate.edu.');
+            throw new Error('Admin accounts require an authorized @eds-360.com, @emergingdefensesolutions.com, or @bowiestate.edu email.');
         }
 
         const accounts = loadAccountsMap();
@@ -402,7 +399,7 @@
 
         const nextRole = ROLE_PROFILES[updates.role] ? updates.role : account.role;
         if (nextRole === 'ADMIN' && !isAuthorizedAdminEmail(email)) {
-            throw new Error('Admin role requires an authorized @eds-360.com, @bowiestate.edu, or lab coordinator email.');
+            throw new Error('Admin role requires an authorized @eds-360.com, @emergingdefensesolutions.com, or @bowiestate.edu email.');
         }
         const nextAffiliation = String(updates.affiliation ?? account.affiliation).trim();
         if ((nextRole === 'ACADEMIC_PEER' || nextRole === 'RESEARCHER') && !nextAffiliation) {
@@ -644,6 +641,8 @@
     global.HiveSession = {
         ROLE_PROFILES,
         AVATAR_ACCENTS,
+        SUPER_ADMIN_DOMAINS,
+        ACADEMIC_ADMIN_DOMAINS,
         isAuthorizedAdminEmail,
         evaluatePasswordStrength,
         registerAccount,

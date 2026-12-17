@@ -68,7 +68,7 @@
             </div>
             <h1 class="text-2xl font-extrabold text-white">Admin Authorization Required</h1>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                This dashboard is restricted to authorized enclave administrators (<code class="text-bsu-gold font-mono">cyberdojosensei@gmail.com</code>, <code class="text-bsu-gold font-mono">dassenseibsu@pm.me</code>, <code class="text-bsu-gold font-mono">@eds-360.com</code>, or <code class="text-bsu-gold font-mono">@bowiestate.edu</code>) signed in with the <strong>Enclave Admin</strong> role.
+                This dashboard is restricted to authorized enclave administrators (<code class="text-bsu-gold font-mono">*@eds-360.com</code>, <code class="text-bsu-gold font-mono">*@emergingdefensesolutions.com</code>, or <code class="text-bsu-gold font-mono">*@bowiestate.edu</code>) signed in with the <strong>Enclave Admin</strong> role.
             </p>
             <div class="flex flex-wrap justify-center gap-3 pt-2 text-xs font-mono">
                 <a href="auth.html?tab=signin" class="px-5 py-2.5 rounded-lg bg-bsu-gold hover:bg-bsu-goldhover text-black font-extrabold transition">Sign In as Admin &rarr;</a>
@@ -246,12 +246,10 @@
 
                 <!-- Authorized Admin Allowlist Reference -->
                 <div class="rounded-xl border border-indigo-500/40 bg-indigo-950/20 p-5 space-y-2 text-xs font-mono">
-                    <div class="text-indigo-300 font-bold uppercase">Authorized Super Admin Allowlist (aligned with config/authorized_admins.json)</div>
+                    <div class="text-indigo-300 font-bold uppercase">Authorized Super Admin Domain Allowlist (aligned with config/authorized_admins.json)</div>
                     <div class="flex flex-wrap gap-2 pt-1">
-                        <span class="px-2.5 py-1 rounded bg-black border border-bsu-gold/50 text-bsu-gold">cyberdojosensei@gmail.com</span>
-                        <span class="px-2.5 py-1 rounded bg-black border border-indigo-500/40 text-indigo-200">asaad.morman@eds-360.com</span>
-                        <span class="px-2.5 py-1 rounded bg-black border border-indigo-500/40 text-indigo-200">dassenseibsu@pm.me</span>
-                        <span class="px-2.5 py-1 rounded bg-black border border-slate-700 text-slate-300">*@eds-360.com</span>
+                        <span class="px-2.5 py-1 rounded bg-black border border-bsu-gold/50 text-bsu-gold">*@eds-360.com</span>
+                        <span class="px-2.5 py-1 rounded bg-black border border-indigo-500/40 text-indigo-200">*@emergingdefensesolutions.com</span>
                         <span class="px-2.5 py-1 rounded bg-black border border-slate-700 text-slate-300">*@bowiestate.edu</span>
                     </div>
                 </div>
@@ -543,8 +541,15 @@
             container.innerHTML = '<p class="text-slate-500">Fetching live commits from GitHub API...</p>';
             try {
                 const res = await fetch('https://api.github.com/repos/afrodojo/hive-eds-360/commits?per_page=6');
-                if (!res.ok) throw new Error('HTTP ' + res.status);
+                if (!res.ok) {
+                    container.innerHTML = `<p class="text-amber-400">GitHub API unavailable (HTTP ${res.status}).</p>`;
+                    return [];
+                }
                 const commits = await res.json();
+                if (!Array.isArray(commits)) {
+                    container.innerHTML = '<p class="text-amber-400">Unexpected GitHub API payload.</p>';
+                    return [];
+                }
                 container.innerHTML = commits.map(c => `
                     <a href="${c.html_url}" target="_blank" class="p-2.5 rounded-lg bg-black/75 border border-bsu-cardborder hover:border-bsu-gold transition flex items-center justify-between gap-3">
                         <div class="truncate">
@@ -585,11 +590,13 @@
                 return '256-bit salted PBKDF2 derivation verified';
             });
 
-            await execTest('TEST-02', 'Admin Allowlist Enforcement (cyberdojosensei@gmail.com)', async () => {
-                const okAdmin = HiveSession.isAuthorizedAdminEmail('cyberdojosensei@gmail.com');
-                const badAdmin = HiveSession.isAuthorizedAdminEmail('unauthorized@example.com');
-                if (!okAdmin || badAdmin) throw new Error('Allowlist mismatch');
-                return 'cyberdojosensei@gmail.com authorized; unauthorized external email blocked';
+            await execTest('TEST-02', 'Admin Domain Allowlist Enforcement (@eds-360.com / @emergingdefensesolutions.com)', async () => {
+                const okEds = HiveSession.isAuthorizedAdminEmail('admin@eds-360.com');
+                const okCorp = HiveSession.isAuthorizedAdminEmail('admin@emergingdefensesolutions.com');
+                const badGmail = HiveSession.isAuthorizedAdminEmail('unauthorized@gmail.com');
+                const badExt = HiveSession.isAuthorizedAdminEmail('unauthorized@example.com');
+                if (!okEds || !okCorp || badGmail || badExt) throw new Error('Domain allowlist mismatch');
+                return '@eds-360.com and @emergingdefensesolutions.com authorized; external/personal domains blocked';
             });
 
             await execTest('TEST-03', 'RBAC Telemetry Redaction Matrix', async () => {
@@ -611,7 +618,8 @@
                 const res = await fetch('https://api.github.com/repos/afrodojo/hive-eds-360/contents/docs');
                 if (!res.ok) throw new Error('GitHub API returned HTTP ' + res.status);
                 const files = await res.json();
-                const mdCount = files.filter(f => f.name.endsWith('.md')).length;
+                if (!Array.isArray(files)) throw new Error('Unexpected GitHub API payload');
+                const mdCount = files.filter(f => f && typeof f.name === 'string' && f.name.endsWith('.md')).length;
                 if (mdCount < 1) throw new Error('No .md digests found in docs/');
                 return `Found ${mdCount} live Markdown digest(s) in docs/`;
             });

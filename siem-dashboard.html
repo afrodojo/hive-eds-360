@@ -182,30 +182,35 @@
         const grid = document.getElementById('lab-nodes-grid');
         try {
             const res = await fetch('https://api.github.com/repos/afrodojo/hive-eds-360/contents/docs/feeds');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const files = await res.json();
-            const telemetryFiles = files.filter(f => f.name.startsWith('lab_telemetry_')).reverse();
+            if (!Array.isArray(files)) throw new Error("Unexpected telemetry directory payload.");
+            const telemetryFiles = files.filter(f => f && typeof f.name === 'string' && f.name.startsWith('lab_telemetry_')).reverse();
 
             if (telemetryFiles.length === 0) throw new Error("No telemetry feeds found.");
 
             const dataRes = await fetch(telemetryFiles[0].download_url);
+            if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status}`);
             const nodes = await dataRes.json();
+            if (!Array.isArray(nodes)) throw new Error("Unexpected node telemetry payload.");
 
             // Update Topology Node visual states
             nodes.forEach(n => {
-                const isOnline = n.status.toLowerCase() === 'ok' || n.status.toLowerCase() === 'online' || n.status.toLowerCase() === 'active';
-                updateTopologyNodeStatus(n.node, isOnline);
+                const st = String(n?.status || '').toLowerCase();
+                const isOnline = st === 'ok' || st === 'online' || st === 'active';
+                if (n?.node) updateTopologyNodeStatus(n.node, isOnline);
             });
 
             grid.innerHTML = nodes.map(n => `
                 <div class="glass p-4 rounded-xl border border-gray-800 space-y-2">
                     <div class="flex justify-between items-center">
-                        <span class="font-bold text-white">${n.node.toUpperCase()}</span>
-                        <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-mono">${n.status}</span>
+                        <span class="font-bold text-white">${String(n?.node || 'NODE').toUpperCase()}</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-mono">${n?.status || 'UNKNOWN'}</span>
                     </div>
                     <div class="text-[11px] text-gray-400 font-mono space-y-0.5">
-                        <div>Host: ${n.hostname}</div>
-                        <div>IP: ${n.ip}</div>
-                        <div>Free Memory: ${n.memory_free_mb} MB / ${n.memory_total_mb} MB</div>
+                        <div>Host: ${n?.hostname || 'N/A'}</div>
+                        <div>IP: ${n?.ip || 'N/A'}</div>
+                        <div>Free Memory: ${n?.memory_free_mb ?? 'N/A'} MB / ${n?.memory_total_mb ?? 'N/A'} MB</div>
                     </div>
                 </div>
             `).join('');
@@ -219,23 +224,27 @@
         const container = document.getElementById('siem-scans-container');
         try {
             const res = await fetch('https://api.github.com/repos/afrodojo/hive-eds-360/contents/docs/feeds');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const files = await res.json();
-            const siemFiles = files.filter(f => f.name.startsWith('siem_scan_')).reverse();
+            if (!Array.isArray(files)) throw new Error("Unexpected SIEM directory payload.");
+            const siemFiles = files.filter(f => f && typeof f.name === 'string' && f.name.startsWith('siem_scan_')).reverse();
 
             if (siemFiles.length === 0) throw new Error("No SIEM scan logs found.");
 
             const dataRes = await fetch(siemFiles[0].download_url);
+            if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status}`);
             const siem = await dataRes.json();
+            const scans = Array.isArray(siem?.scans) ? siem.scans : [];
 
             container.innerHTML = `
                 <div class="flex justify-between items-center text-gray-300 pb-2 border-b border-gray-800">
-                    <span>Audit Subnet: ${siem.audit_target}</span>
-                    <span class="text-emerald-400 font-bold">Compliance Score: ${siem.compliance_score}</span>
+                    <span>Audit Subnet: ${siem?.audit_target || 'N/A'}</span>
+                    <span class="text-emerald-400 font-bold">Compliance Score: ${siem?.compliance_score || 'N/A'}</span>
                 </div>
-                ${siem.scans.map(s => `
+                ${scans.map(s => `
                     <div class="flex justify-between items-center p-2 rounded bg-gray-950 border border-gray-800 text-gray-300">
-                        <span>[${s.engine}] ${s.target} &mdash; ${s.type}</span>
-                        <span class="text-emerald-400 font-bold">${s.result}</span>
+                        <span>[${s?.engine || 'SIEM'}] ${s?.target || 'N/A'} &mdash; ${s?.type || ''}</span>
+                        <span class="text-emerald-400 font-bold">${s?.result || 'OK'}</span>
                     </div>
                 `).join('')}
             `;
